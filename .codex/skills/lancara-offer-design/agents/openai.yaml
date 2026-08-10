@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lancara Offer Design"
+  short_description: "Design evidence-backed validation offers"
+  default_prompt: "Use $lancara-offer-design to review or design a validation-safe offer for Lancara using current customer evidence."

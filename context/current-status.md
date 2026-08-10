@@ -1,12 +1,12 @@
 # Lancara Current Status
 
-Last updated: 8 August 2026
+Last updated: 9 August 2026
 
 ## Company
 
 Lancara is being developed as an opportunity-intelligence company for B2B service businesses.
 
-Its long-term product is broader than recruitment. Recruitment is the current validation vertical, not the permanent definition of the company.
+Its long-term product is broader than one industry. Specialized Software and IT Services are the primary operating cohort for the refocused validation offer; specialist recruitment remains a separately measured comparison cohort.
 
 Core promise:
 
@@ -51,8 +51,10 @@ Commercial demand has not been validated.
 
 Lancara still needs evidence that customers:
 
-- Consider the identified opportunities relevant
-- Use the briefs in real sales activity
+- Experience an urgent pipeline problem beyond referrals
+- Trust and approve the prepared pursuits
+- Launch approved pursuits in real sales activity
+- Create relevant replies or qualified commercial conversations
 - Provide recurring feedback
 - Save meaningful research time
 - Pay for continued delivery
@@ -66,12 +68,12 @@ Five companies were researched, but most did not properly match the intended spe
 
 This does not prove that recruitment is unsuitable. It proves that the original category selection and sourcing process were weak.
 
-Lancara is therefore comparing two potential initial verticals:
+Lancara is testing two potential initial verticals:
 
 1. Specialist recruitment agencies
 2. Software and IT service firms
 
-Recruitment remains under consideration, but it is no longer the automatic default.
+The refocused offer will run first with specialized Software and IT service firms. Recruitment remains a smaller, separately measured comparison cohort. This operating priority is a hypothesis-led focus decision, not evidence that Software and IT Services have won the vertical comparison.
 
 ## Current operating model
 
@@ -83,6 +85,7 @@ Lancara currently follows these principles:
 - Customer-specific playbooks
 - Relevance over lead volume
 - No automated outreach
+- Customer-controlled approval and sending during pursuit validation
 - No LinkedIn scraping
 - No candidate personal data
 - No opaque autonomous scoring
@@ -120,6 +123,7 @@ The purpose of this phase is to establish a repeatable manual process for:
 - Account research
 - Evidence verification
 - Opportunity-brief production
+- Pursuit-package preparation and outcome tracking
 - Customer feedback
 - Delivery-economics tracking
 
@@ -148,3 +152,29 @@ Implemented and locally verified on 8 August 2026:
 - The application schema, storage, routes, fictional walkthrough, and commercial terms were not changed.
 
 This update improves the offer hypothesis presented during Gate A. It does not establish demand, recurring usefulness, payment validation, repeatability, savings, buying intent, or guaranteed outcomes. No deployment was performed.
+
+## Founder discovery documentation alignment
+
+Implemented on 8 August 2026:
+
+- The discovery-call guide now uses one comparable behavioural core with specialist-recruitment and software/IT-services prompts.
+- The manual validation workflow now routes both verticals through the shared discovery tracker, company qualification checklist, calibration onboarding, feedback record, and validation gates.
+- Gate A keeps the durable three-qualified-discovery-conversation synthesis threshold; at that time, the comparison continued toward four qualified discovery conversations per vertical.
+- The obsolete fixed target of 75-100 recruitment-agency approaches was removed; category-verified reserve waves now expand according to observed reply-to-call conversion and documented failure patterns.
+- Calibration, synthesis, objection logging, tracker instructions, and opportunity-feedback fields are vertical-neutral. Recruitment-only artifacts remain explicitly labelled as legacy or vertical-specific.
+
+This documentation work does not change the current offer, Rp4 million paid-pilot test, delivery scope, validation stage, or commercial evidence. No outreach was sent and no customer behaviour was observed.
+
+## Pipeline pain and pursuit-offer refocus
+
+Adopted as a Gate A working hypothesis on 9 August 2026:
+
+- Lancara remains an opportunity-intelligence company, but the immediate problem hypothesis moves from slow research to dependence on referrals and inconsistent qualified commercial conversations.
+- The current validation endpoint changes from a useful opportunity brief to a customer-approved pursuit package that is prepared for launch and connected to observed outcomes.
+- Free Opportunity Calibration is superseded for new validation work by Free Pursuit Calibration.
+- The Four-Week Founding Pilot is superseded for new validation work by the Rp4 million upfront 30-Day Pursuit Sprint.
+- Software and IT Services receive operational priority; recruitment remains a separately measured comparison cohort.
+- The customer retains final recipient, message, channel, and sending control. Lancara-controlled and automated outreach remain excluded.
+- The production website, application, emails, and public sample still describe the earlier offer and have not been changed or deployed as part of this documentation refocus.
+
+This refocus was directed through an internal strategy draft. It is not customer evidence. The problem, scope, pursuit use, qualified-commercial-conversation outcome, willingness to pay, delivery economics, and continuation all remain unvalidated.

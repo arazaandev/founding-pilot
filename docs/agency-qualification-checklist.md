@@ -1,5 +1,7 @@
 # Agency qualification checklist
 
+> Legacy recruitment-specific checklist retained for historical reference. For the current Software and IT Services primary cohort or recruitment comparison cohort, use `company-qualification-checklist.md`, which evaluates structural fit, active pipeline pain, pursuit readiness, and the relevant vertical module.
+
 Use manual judgment. Do not convert this checklist into a numerical applicant score.
 
 ## Agency and participant

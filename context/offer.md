@@ -1,668 +1,246 @@
 # Lancara Offer
 
-Last updated: 7 August 2026
+Last updated: 9 August 2026
 
-Lancara turns scattered company evidence into a short, human-reviewed set of accounts that a B2B service firm can evaluate and approach with context.
+## Active validation gate
 
-For each account, Lancara shows what was observed, why the company fits the customer's services, why the timing may matter, what remains uncertain, which stakeholders may be relevant, and what the sales team should verify or do next.
+Lancara is at **Gate A - Messaging discovery**. The refocused offer below is a working hypothesis. It does not prove that customers experience the stated pain, will launch the prepared pursuits, will create qualified commercial conversations, will pay, or will renew.
 
-Today, Lancara is a founder-led research service supported by software and AI-assisted workflows. Final evidence verification, qualification, interpretation, and outreach recommendations remain human-reviewed.
+## Refocused customer problem
 
-## Current offer at a glance
+Lancara is testing whether specialized B2B service firms have a more urgent problem than slow account research:
 
-Give Lancara a clear ICP, commercial requirements, and one 30-minute configuration session. Within five business days after complete onboarding, receive three human-reviewed opportunity briefs showing which accounts deserve attention, why they fit, what evidence supports the timing, which stakeholders may matter, and what to do next. Then review the briefs together in 20 minutes before deciding whether recurring delivery deserves a paid test.
+> Growth depends too heavily on referrals and personal networks, while the firm lacks a repeatable way to create qualified commercial conversations with suitable new clients.
 
-The customer does not need to buy software, configure a workflow, or commit to a paid pilot before reviewing real output.
+Research, account selection, messaging, follow-up, and learning are parts of that problem. They are not assumed to be the customer's complete pain until discovery evidence confirms it.
 
-## Validation status
+## Evidence ledger
 
-Lancara is currently at **Gate A - Messaging discovery**. This document defines the offer being tested; it does not show that customers want it, use it, or will pay for it.
+### Observed
 
-The immediate evidence required is qualified customer conversation. Free Opportunity Calibration tests the usefulness of real briefs at Gate B. The Four-Week Founding Pilot tests payment at Gate C. Continued payment, renewal, continuation, or referral tests repeatability at Gate D.
+- Lancara has not yet completed the qualified discovery conversations required by Gate A.
+- Commercial demand, output use, payment, qualified-commercial-conversation creation, and repeatability remain unvalidated.
+- Existing repository research suggests that specialist service firms often depend on referrals and perform fragmented account research, but this has not yet been confirmed through the current comparison cohort.
+- The current public offer and application are built around Free Opportunity Calibration and the Four-Week Founding Pilot.
 
-## Core promise
+### Interpreted
 
-Lancara helps customers answer:
+- A defensible account brief may be useful but still fail to change commercial behaviour.
+- Matching customer proof to an account, preparing a complete outreach sequence, and tracking what happens may connect Lancara more closely to a meaningful revenue precursor.
+- Software and IT service firms may provide stronger initial economics than recruitment agencies because one project can be valuable and unused delivery capacity can create urgency.
 
-1. Which companies should we prioritize?
-2. Why are they relevant to our business?
-3. What evidence suggests they may need our services?
-4. Why may the timing be important now?
-5. Which stakeholders should we approach?
-6. What should our sales team do next?
+### Assumed
 
-The objective is not to produce the largest possible lead list.
+- Qualified firms experience an active pipeline gap severe enough to invest time and money.
+- Customers will approve and manually launch well-prepared pursuits.
+- Relevant public evidence, legitimate stakeholder routes, and customer proof can be combined without implying buying intent.
+- The proposed delivery scope can be completed sustainably at Rp4 million.
 
-The objective is to give the customer a smaller set of researched accounts with enough evidence and commercial context to make a defensible next decision.
+### Test next
 
-## The practical value
+- Run behavioural discovery around the most recent client win, referral dependence, pipeline gaps, capacity, current workaround, and economic consequences.
+- Ask qualified customers to provide one service motion, one ICP, exclusions, delivery proof, capacity, and commercial requirements.
+- Deliver three real pursuit packages and observe whether the customer approves and launches at least one.
+- Request Rp4 million upfront for the 30-Day Pursuit Sprint only after the customer has reviewed the real packages.
 
-The unit of value is not a lead. It is a defensible account decision: contact, research further, monitor, postpone, or exclude.
+## Working positioning
 
-| Without Lancara | What Lancara delivers | Decision the customer can make |
-|---|---|---|
-| A broad list of company names | Accounts filtered against the customer's services, target market, exclusions, and commercial requirements | Which companies deserve further attention |
-| Evidence scattered across websites, announcements, vacancies, and company profiles | Dated source evidence separated from Lancara's interpretation | Why the account may be relevant and how reliable the reasoning is |
-| A single signal treated as buyer intent | A combined opportunity pattern, alternative explanations, and missing information | Whether to approach, research further, monitor, postpone, or exclude |
-| Generic outreach based on surface-level personalization | Relevant stakeholders, conversation objectives, verification questions, and a recommended next action | How to begin a better-prepared commercial conversation |
-| Research assembled separately by individual salespeople | A consistent brief that the team can approve, edit, or reject | Where the team should spend its limited research and outreach time |
+> Lancara helps specialized B2B service firms build a repeatable path beyond referrals by turning market evidence into human-approved pursuits, prepared outreach, and weekly commercial learning.
 
-These are intended workflow benefits, not validated customer outcomes. Lancara has not yet proven that customers save meaningful time, contact the recommended accounts, create pipeline, or pay for continued delivery.
+This positioning describes the problem and operating loop being tested. It is not a claim that Lancara creates predictable pipeline or guaranteed conversations.
 
-## What the customer provides
+The company remains an opportunity-intelligence company. The current refocus moves the validation endpoint closer to commercial action without changing the vertical-neutral core:
 
-Lancara needs enough customer-specific context to avoid producing a generic lead list:
+```text
+Customer service and ICP
+→ Account universe
+→ Evidence
+→ Opportunity hypothesis
+→ Qualification
+→ Pursuit package
+→ Customer approval
+→ Customer-controlled launch
+→ Outcome feedback
+→ Improved next pursuit
+```
 
-- Services and strongest capabilities
-- Target industries, company types, locations, and deal requirements
-- Accounts and situations to exclude
-- Relevant case studies or proof of delivery
-- Existing customers, active prospects, and conflicts where applicable
-- A decision-maker who can review and reject the output honestly
+## Unit of value
 
-## What each opportunity brief must clarify
+The current unit of value is an **approved pursuit**: an evidence-backed account decision, legitimate stakeholder route, relevant customer proof point, prepared message sequence, and next-action plan that the customer is willing and able to launch.
 
-- **Account:** Which company deserves attention?
-- **Fit:** Why is it relevant to this customer's services and commercial requirements?
-- **Evidence:** What was observed, where, and when?
-- **Interpretation:** What need or opportunity might the evidence indicate?
-- **Timing:** Why might the situation matter now?
-- **Confidence:** How complete and reliable is the evidence?
-- **Uncertainty:** What is missing, what may be wrong, and what could disqualify the account?
-- **Stakeholders:** Who may own, influence, or evaluate the relevant decision?
-- **Action:** Should the customer contact, research, monitor, postpone, or exclude the account?
-- **Preparation:** What should the salesperson verify or ask before making a claim?
+A qualified commercial conversation is an important outcome metric, not a guaranteed deliverable. A lead list, brief, reply, meeting, and qualified commercial conversation are not interchangeable.
 
-## Who the current offer is for
+## Current validation offers
 
-During Phase 1.5, Lancara is testing the offer with two customer groups:
+### Free Pursuit Calibration
 
-- Specialist recruitment agencies
-- Software and IT service firms
+A no-cost output-and-action test for one specialized service and one narrow ICP.
 
-A strong calibration customer:
+**Eligibility**
 
-- Depends on winning new company clients
-- Has a defined specialization, target market, or commercial focus
-- Earns enough from one successful client to justify paid opportunity research
-- Currently relies on referrals, fragmented research, broad lists, or inconsistent account prioritization
-- Can provide customer-specific inputs and relevant exclusions
-- Has a founder, director, or commercial leader who can review the briefs
-- Can act on an approved account and report what happened
-- Does not already have a mature internal account-intelligence system
-
-The current offer is not designed for consumer businesses, pure self-service SaaS companies, freelance collectives, large global firms with mature intelligence operations, or companies unable or unwilling to approach selected accounts.
-
-Each customer is intended to use an industry-specific and service-specific opportunity-intelligence playbook.
-
-## The Lancara platform
-
-Lancara's long-term platform is designed around six connected capabilities. The descriptions below define the intended company offer; they do not imply that every capability is operational today.
-
-### Capability status
-
-**Exists now**
-
-- Public acquisition website and Lancara positioning
-- Free Opportunity Calibration and Four-Week Founding Pilot packaging
-- Multi-step application form
-- Supabase application storage
-- Applicant and administrator email notifications
-- Privacy notice, founder identity, and trust content
-- Fictional sample opportunity brief
-
-**Being validated**
-
-- Customer problems and initial vertical selection
-- Manual account research and category verification
-- Customer-specific qualification and evidence standards
-- Usefulness of real, human-reviewed opportunity briefs
-- Repeatable delivery, willingness to pay, and delivery economics
-
-**Planned future capabilities**
-
-- Connected data-source collection and recurring account monitoring
-- Workflow orchestration and automated research assistance
-- CRM enrichment or synchronization
-- Customer dashboards and management reporting
-- Automated activation into connected systems
-- Multi-industry customer interfaces
-
-Future capabilities should be built only when customer evidence and the relevant validation gate justify them.
-
-### 1. Customer and ICP intelligence
-
-Lancara's customer-specific model is designed to capture how each customer wins business, including:
-
-- Services offered
-- Target industries
-- Target company characteristics
-- Geographic coverage
-- Preferred deal size
-- Commercial requirements
-- Excluded accounts
-- Buyer personas
-- Relevant case studies
-- Successful previous customers
-- Competitive strengths
-- Delivery capacity
-- Existing customers and active prospects
-
-Lancara does not rely only on broad filters such as industry, company size, or location.
-
-Its qualification approach is designed around:
-
-- Business fit
-- Problem relevance
-- Timing
-- Commercial potential
-- Customer capability
-- Evidence quality
-- Actionability
-
-During the current phase, these inputs and rules are gathered and applied manually. A future platform may store and operationalize validated versions of them.
-
-### 2. Total addressable market sourcing
-
-The planned platform will help customers build and maintain a relevant account universe.
-
-Future capabilities may include:
-
-- Sourcing companies from approved public and connected data sources
-- Importing customer-provided account lists
-- Normalizing company names, domains, industries, and locations
-- Detecting duplicate accounts
-- Excluding existing customers and unsuitable companies
-- Categorizing accounts using customer-specific definitions
-- Identifying new companies entering the customer's target market
-- Refreshing the qualified account universe on an agreed schedule
-
-The intended result is not a static database. It is a customer-specific view of the market that can change as companies, evidence, and customer priorities change.
-
-Recurring refresh and connected-source collection are planned capabilities, not current operational claims.
-
-### 3. Signal detection and opportunity patterns
-
-Lancara's research process is designed to evaluate evidence that may indicate a company is experiencing a relevant business need.
-
-Possible signals include:
-
-- Hiring activity
-- Repeated or difficult-to-fill vacancies
-- Leadership changes
-- Funding events
-- Geographic expansion
-- New offices or facilities
-- Product launches
-- Technology initiatives
-- Regulatory or compliance changes
-- Mergers and acquisitions
-- Rapid headcount growth
-- New business units
-- Procurement activity
-- Public tenders
-- Technology-stack changes
-- Customer-specific operational events
-
-Lancara does not treat one signal as confirmed buying intent.
-
-It combines related evidence into opportunity patterns. Examples may include:
-
-- Specialist hiring bottleneck
-- Rapid team expansion
-- New-market buildout
-- Leadership-led transformation
-- Technology-modernization initiative
-- Regulatory-readiness requirement
-- Outsourcing-capacity gap
-- Post-funding operational expansion
-
-Each pattern should be evaluated against the customer's services and commercial requirements. During validation, this interpretation remains manual and human-reviewed. The planned platform may later assist with recurring detection and draft classification.
-
-### 4. Account research and qualification
-
-During validation, human-reviewed research can transform fragmented company information into structured commercial intelligence.
-
-For a relevant account, an opportunity brief may include:
-
-- Company profile
-- Business context
-- Verified source evidence
-- Signal history
-- Opportunity pattern
-- Customer-specific fit assessment
-- Probable business problem
-- Relevant customer service
-- Timing and urgency
-- Commercial opportunity assessment
-- Evidence-confidence level
-- Potential disqualifying factors
-- Questions requiring further verification
-- Recommended monitoring or action status
-
-Possible recommendations include:
-
-- Contact now
-- Research further
-- Monitor
-- Postpone
-- Exclude
-
-Commercial opportunity potential must remain separate from evidence confidence. Any future scoring model must remain explainable.
-
-Users should be able to see:
-
-- Which dimensions influenced the result
-- Which evidence supports the conclusion
-- What remains uncertain
-- Why the account was prioritized
-- What could make the recommendation incorrect
-
-Low-confidence evidence must not produce an unsupported contact-now recommendation.
-
-### 5. Stakeholder and sales assistance
-
-Lancara is designed to help sales teams prepare for relevant conversations.
-
-Human-reviewed briefs may recommend:
-
-- Likely decision-makers
-- Potential champions
-- Operational users
-- Technical stakeholders
-- Procurement roles
-- Recommended contact order
-- Relevant case studies
-- Conversation objectives
-- Discovery questions
-- Outreach angles
-- Email drafts
-- LinkedIn-message drafts
-- WhatsApp-message drafts
-- Call openers
-- Meeting-preparation briefs
-- Follow-up drafts
-
-Lancara assists the salesperson but does not replace human judgment.
-
-The user remains responsible for reviewing, editing, approving, and sending commercial communication. Lancara does not currently perform automated outreach.
-
-### 6. Workflow orchestration and activation
-
-Workflow orchestration is a planned platform capability. It is intended to connect approved opportunity intelligence to a customer's existing sales workflow.
-
-Future capabilities may include:
-
-- Scheduled account monitoring
-- Signal-change alerts
-- Opportunity queues
-- Human-review checkpoints
-- Sales-representative assignment
-- Weekly opportunity digests
-- CRM enrichment
-- CRM updates
-- Spreadsheet import and export
-- Webhooks
-- Internal notifications
-- Task creation
-- Customer-specific approval workflows
-- Delivery through dashboards, email, or connected systems
-
-Lancara should complement the customer's CRM, not attempt to replace it.
-
-The CRM can remain the system of record for:
-
-- Contacts
-- Communication history
-- Deals
-- Pipeline stages
-- Proposals
-- Tasks
-- Revenue
-
-The planned Lancara platform can become the intelligence and qualification layer that helps determine what should enter the sales workflow and why. CRM synchronization, dashboards, and connected activation are not currently operational.
-
-## Lancara playbooks
-
-Lancara is designed to support customers through ready-to-run playbooks rather than requiring them to build complex workflows from scratch.
-
-During validation, a playbook is a customer-specific manual research and qualification specification. Future software may operationalize playbooks only after their rules have been tested with customers.
-
-Each playbook defines:
-
-- Target account universe
-- Relevant services
-- Signal sources
-- Opportunity patterns
-- Qualification rules
-- Evidence requirements
-- Exclusions
-- Stakeholders
-- Recommended actions
-- Feedback rules
-- Success metrics
-
-Potential playbooks include:
-
-### Recruitment Hiring Demand Playbook
-
-Identifies companies showing credible specialist hiring demand and evaluates whether external recruitment support may be relevant.
-
-### Software Project Opportunity Playbook
-
-Identifies companies showing expansion, technology, operational, or leadership signals that may create demand for software-development services.
-
-### Cybersecurity Readiness Playbook
-
-Identifies companies facing regulatory, infrastructure, leadership, or incident-related conditions that may create demand for cybersecurity support.
-
-### Cloud Modernization Playbook
-
-Identifies organizations showing infrastructure growth, migration, hiring, or digital-transformation signals.
-
-### Data and AI Transformation Playbook
-
-Identifies companies investing in data teams, AI initiatives, analytics infrastructure, or related leadership.
-
-### Account Expansion Playbook
-
-Monitors existing customers and product users for cross-sell, upsell, geographic-expansion, or new-stakeholder opportunities.
-
-### Champion and Leadership Tracking Playbook
-
-Tracks important contacts and leadership changes across target and former customer accounts.
-
-### Inbound Qualification Playbook
-
-Enriches and evaluates inbound enquiries, routes them to the correct team, and prepares a relevant first response.
-
-These examples describe possible playbooks. They are not all implemented or validated.
-
-## Inbound intelligence
-
-Inbound intelligence is a planned capability. It may help customers qualify incoming forms, referrals, event leads, and enquiries by:
-
-- Identifying the company
-- Enriching the account
-- Understanding the request
-- Matching the need to customer capabilities
-- Estimating commercial attractiveness
-- Detecting existing relationships
-- Identifying relevant case studies
-- Recommending the owner
-- Preparing qualification questions
-- Drafting the initial response
-- Routing the opportunity into the existing sales workflow
-
-The intended objective is to help the customer respond faster and with better context.
-
-## Outbound intelligence
-
-Lancara is designed to help customers identify and prepare high-quality outbound opportunities.
-
-During validation, this work is manual and human-reviewed. Future capabilities may include:
-
-- Building target-account lists
-- Detecting relevant signals
-- Qualifying accounts
-- Prioritizing timing
-- Mapping stakeholders
-- Generating account briefs
-- Recommending outreach channels
-- Preparing personalized drafts
-- Routing approved opportunities to sales teams or sequencing tools
-
-Lancara should prioritize relevant and well-researched outreach over mass automated messaging.
-
-Human approval should remain the default for high-value B2B sales. Automated outreach is outside the current scope.
-
-## Account-based marketing
-
-For customers selling into a smaller number of high-value accounts, future Lancara capabilities may support:
-
-- Account tiering
-- Buying-committee mapping
-- Account-specific signal monitoring
-- Multi-stakeholder research
-- Marketing and sales coordination
-- Campaign-trigger recommendations
-- Territory planning
-- Strategic-account alerts
-- Engagement and opportunity reporting
-
-These account-based marketing capabilities are planned, not currently operational.
-
-## CRM and data enrichment
-
-CRM and connected-data enrichment are planned capabilities. A future platform may:
-
-- Standardize company records
-- Normalize industries and job titles
-- Detect duplicates
-- Refresh company information
-- Identify stale records
-- Add signal and research fields
-- Track last-verification dates
-- Add customer-specific qualification categories
-- Recommend follow-up actions
-- Synchronize validated information back to the CRM
-
-Data provenance should remain visible.
-
-Users should be able to understand where information came from and when it was last verified. Lancara does not currently provide operational CRM synchronization.
-
-## Customer feedback and learning
-
-During calibration and pilot delivery, Lancara is designed to learn from customer decisions and sales outcomes.
-
-Customers may provide feedback such as:
-
-- Approve
-- Edit
-- Reject
-- Postpone
-- Already pursuing
-- Existing customer
-- Request deeper research
-
-Feedback may include:
-
-- Rejection reason
-- Whether the account was contacted
-- Whether a response was received
-- Whether a meeting was created
-- Whether an opportunity entered the pipeline
-- Whether a proposal was sent
-- Whether the opportunity was won or lost
-
-This feedback can help Lancara learn:
-
-- Which signals customers trust
-- Which opportunity patterns are useful
-- Which accounts convert
-- Which situations should be excluded
-- Which recommendations require more evidence
-- Which customer strengths create the highest commercial fit
-
-The objective is not to create an unexplained autonomous scoring system.
-
-The objective is to improve customer-specific qualification while preserving transparency and human control.
-
-## Reporting and management intelligence
-
-During manual validation, Lancara should track brief relevance, customer decisions, production time, variable cost, and delivery economics.
-
-Future management reporting may include:
-
-- Qualified opportunities created
-- Approval rate
-- Contact rate
-- Reply and meeting rate
-- Pipeline created
-- Research time saved
-- Opportunity patterns producing the best results
-- Industries with the strongest demand
-- Regions with insufficient coverage
-- Signals associated with conversions
-- Reasons accounts are rejected
-- Customer-specific market coverage
-- Account freshness and data quality
-- Sales-team usage
-- Delivery and research economics
-
-Over time, validated reporting may support both frontline sales execution and strategic market planning. Customer dashboards are not currently operational.
-
-## Service and implementation model
-
-Lancara combines founder-led service with a planned customer-specific software platform.
-
-Customers should not be required to become GTM engineers.
-
-Depending on the validation stage and future service level, Lancara may provide:
-
-- Discovery and workflow design
-- ICP configuration
-- Playbook setup
-- Data-source configuration
-- Account-list preparation
-- Signal and scoring calibration
-- CRM field mapping
-- Workflow implementation
-- Team onboarding
-- Weekly calibration
-- Quality assurance
-- Ongoing optimization
-
-The level of service may depend on the customer plan and operational complexity.
-
-Lancara should prioritize fast time to value. Customers should receive useful opportunity intelligence before being asked to configure complex systems independently.
-
-## Product principles
-
-Lancara should be:
-
-- Vertical-aware
-- Customer-specific
-- Evidence-first
-- Explainable
-- Human-controlled
-- Workflow-compatible
-- Outcome-oriented
-- Modular
-- Configurable without being overwhelming
-
-Lancara should not become:
-
-- A generic contact database
-- A bulk-email platform
-- A replacement CRM
-- An opaque lead-scoring system
-- A source of fabricated personalization
-- A fully autonomous sales agent
-- A complex blank workflow builder for non-technical users
-
-## Commercial model
-
-### Current validation offers
-
-#### Free Opportunity Calibration
-
-A no-cost output test that lets a qualified customer judge Lancara using real, customer-specific research before considering a paid engagement.
+- A qualified B2B service firm has credible delivery proof and capacity for suitable new work.
+- A founder or commercial owner can provide complete inputs and review the output.
+- The customer can manually launch an approved pursuit and report what happened.
+- The customer accepts that public signals are hypotheses, not proof of buying intent.
 
 **Customer contribution**
 
-- Complete onboarding information about services, ICP, exclusions, case studies, and commercial requirements
-- One 30-minute configuration session
-- One decision-maker able to review the briefs and explain approvals or rejections
+- One 30-minute configuration session.
+- One specialized service motion and one narrow ICP.
+- Target-account criteria, exclusions, existing customers, and active opportunities.
+- Relevant case studies, capabilities, or other truthful proof.
+- Current delivery capacity and commercial requirements.
+- A customer-authorized sender and a reviewer able to respond promptly.
 
 **Lancara delivery**
 
-- Three researched, human-reviewed opportunity briefs
-- Delivery within five business days after complete onboarding
-- One 20-minute review session
-- No payment
+- Three researched, human-reviewed pursuit packages.
+- Delivery within five business days after complete inputs.
+- One 20-minute review session.
+- Corrections to material factual errors or agreed qualification rules.
+- No payment.
 
-**Decision enabled**
+**Customer action requested**
 
-The customer can approve, edit, or reject each account; state whether it is relevant enough to contact; identify missing evidence; and decide whether recurring opportunity research deserves a paid test.
+- Approve, edit, reject, or postpone each pursuit.
+- Manually launch at least one approved pursuit through a customer-controlled channel within the agreed observation window.
+- Share the observed outcome without providing unnecessary personal data.
 
-This calibration does not promise that an account is buying, that outreach will receive a reply, or that a meeting or project will result.
+The customer may decline to launch an approved package. The reason is recorded as evidence rather than treated as delivery success.
 
-#### Four-Week Founding Pilot
+### 30-Day Pursuit Sprint
 
-A four-week paid test of whether Lancara can repeatedly produce opportunity briefs the customer considers relevant enough to use, at a delivery cost that can become sustainable.
+A paid founding test of whether Lancara can operate the same pursuit loop repeatedly and whether the customer considers it valuable enough to continue.
 
-The current test is Rp4 million, requested upfront, for:
+**Current price**
 
-- One configured playbook
-- 10–15 accounts researched weekly
-- 5–8 complete human-reviewed briefs weekly
-- Weekly calibration
-- Up to two participating customer team members
-- A maximum of two simultaneous paid customers
+- Rp4 million paid upfront.
+- The price is a validation test, not a proven market rate.
+- A higher recurring range is not adopted until usage, payment, delivery economics, and continuation support a new price test.
+- Tax, invoicing, and payment-processing treatment must be confirmed before issuing the first paid offer.
 
-Payment is requested only after the customer has reviewed real calibration output and agreed that continued delivery is worth testing. The maximum of two simultaneous paid customers is a delivery-capacity constraint, not manufactured scarcity.
+**Scope**
 
-The price does not include automated outreach, CRM synchronization, a customer dashboard, contact-data waterfalls, or guaranteed replies, meetings, pipeline, revenue, placements, or projects.
+- One specialized service offer.
+- One narrowly defined ICP and exclusion set.
+- 30-50 accounts screened over 30 days.
+- 12-20 human-reviewed pursuit packages selected for customer review.
+- Relevant stakeholder roles and legitimate business access paths where available.
+- One relevant customer proof point or capability match per pursuit.
+- Customer-specific first-touch and follow-up drafts.
+- Customer approval before every launch.
+- Weekly outcome review and playbook adjustment.
+- One consolidated correction round for each weekly pursuit cohort.
+- Reply classification, next-action guidance, and meeting preparation only for response information the customer chooses and is permitted to share.
+- A final learning summary covering targeting, evidence, messages, outcomes, delivery time, and variable cost.
+- Up to two participating customer team members.
+- Maximum two simultaneous paid customers while founder delivery capacity is being tested.
 
-**What the pilot is designed to establish**
+The delivery ranges are test boundaries, not promises of positive replies or conversations. If evidence quality cannot support 12 evidence-backed pursuits, Lancara must not fill the quota with weak accounts; the shortfall and reason must be reported.
 
-- Which account types and opportunity patterns the customer approves or rejects
-- Which evidence the customer trusts before outreach
-- Whether approved accounts are used in real sales activity
-- Whether recurring briefs reduce avoidable research work
-- Whether the customer will pay for continued delivery
-- Whether founder time and variable research cost support a sustainable service
+**Completion criteria**
 
-This offer is a commercial validation test, not proof of established demand or repeatability.
+- Free Pursuit Calibration is complete when three packages are delivered, reviewed, and given a recorded launch decision. A reply is not required for Lancara to complete delivery, but at least one customer-controlled launch is required to pass Gate B.
+- The 30-Day Pursuit Sprint is complete after the agreed 30-day delivery window, final outcome review, and delivery-economics report. Replies, qualified commercial conversations, projects, or revenue are not completion requirements.
 
-### Planned future service levels
+## Pursuit-package standard
 
-The following service levels are possible future offers. They are not currently operational.
+Every package must clarify:
 
-#### Managed Playbook
+- **Account:** Which company is being considered?
+- **Fit:** Why does it match this customer's service, ICP, exclusions, and commercial requirements?
+- **Evidence:** What was observed, where, and when?
+- **Interpretation:** What relevant need or initiative might the evidence indicate?
+- **Timing:** Why may the situation matter now?
+- **Confidence:** How reliable and complete is the evidence?
+- **Counter-evidence:** What may make the hypothesis wrong or commercially unattractive?
+- **Stakeholder route:** Which role may own the problem and what legitimate business route is available?
+- **Proof match:** Which truthful case study, capability, certification, or delivery example is relevant?
+- **Message sequence:** What customer-approved first touch and follow-ups should be considered?
+- **Conversation objective:** What should be verified before a stronger claim or next step?
+- **Decision:** Approve, edit, reject, or postpone.
+- **Outcome:** Was it launched, what happened, and what should change next?
 
-An ongoing service in which Lancara operates and improves one or more validated opportunity-intelligence playbooks for the customer.
+Facts, interpretations, assumptions, and unknowns must remain visibly separate. Evidence confidence remains separate from commercial potential.
 
-#### Platform Subscription
+## Ownership boundary
 
-Planned software access for internal teams to monitor accounts, review opportunities, provide feedback, and activate approved recommendations.
+### Lancara owns during validation
 
-#### Enterprise Implementation
+- Playbook configuration.
+- Category verification and account research.
+- Evidence verification, interpretation, and human-reviewed qualification.
+- Stakeholder-role and legitimate access-path research.
+- Customer-proof matching.
+- Message and follow-up drafting.
+- Pursuit tracking, response classification based on customer-shared information, and meeting preparation.
+- Weekly learning and delivery-economics reporting.
 
-A possible customized engagement involving multiple data sources, CRM integration, account models, team workflows, governance, and ongoing support.
+### The customer owns
 
-Future pricing may depend on:
+- A truthful, differentiated service offer and supporting proof.
+- Final recipient, message, and channel approval.
+- The authorized sending account and the act of sending.
+- Legal responsibility for outreach, consent, channel rules, and customer-system access.
+- Timely response handling unless a response is deliberately shared for Lancara's assistance.
+- Discovery calls, technical diagnosis, relationship building, proposals, negotiation, procurement, closing, delivery, and customer success.
 
-- Number of playbooks
-- Number of monitored accounts
-- Research and enrichment requirements
-- Number of users
-- Delivery frequency
-- Integration complexity
-- Human-review requirements
-- Level of implementation and support
+Lancara does not currently access customer inboxes, press send, automate outreach, scrape LinkedIn, operate contact-data waterfalls, or act as an autonomous sales agent.
 
-Lancara should price around customer value and operational scope rather than exposing customers to complicated data-credit calculations whenever possible.
+Any customer inputs or response information must follow the retention and deletion boundary agreed during onboarding. No default right to retain customer or recipient data is implied.
 
-## What Lancara ultimately delivers
+## Working definition of a qualified commercial conversation
 
-Lancara is designed to turn fragmented market information into commercial direction.
+A qualified commercial conversation requires all of the following:
 
-The intended complete customer workflow is:
+- A relevant stakeholder or legitimate delegate participates.
+- A current problem, initiative, requirement, or constraint is plausibly connected to the customer's service.
+- Both parties agree to a substantive commercial next step, such as a discovery session, technical assessment, scoped follow-up, stakeholder introduction, or proposal preparation.
 
-> Customer strategy
-> → Account universe
-> → Public and connected evidence
-> → Signal detection
-> → Opportunity patterns
-> → Customer-specific qualification
-> → Human-reviewed account intelligence
-> → Stakeholder and conversation preparation
-> → Sales activation
-> → Outcome feedback
-> → Improved future recommendations
+A polite reply, generic-inbox referral, content engagement, meeting without relevant need, or request to stop does not count.
 
-The central product promise remains:
+## Value diagnosis
 
-> **Know which companies to approach, why they may need your services, why the timing matters, and what your team should do next.**
+| Lever | Refocused treatment | What remains unverified |
+|---|---|---|
+| Outcome | Moves from a research artifact to an approved pursuit and observed action | Whether this creates more qualified commercial conversations |
+| Confidence | Human review, source links, counter-evidence, proof matching, and customer approval | Whether customers trust the packages enough to launch |
+| Time to value | Three pursuit packages within five business days after complete inputs | Whether that timing is fast enough for an active pipeline gap |
+| Customer effort | One configuration call, prompt review, customer-controlled sending, and outcome sharing | Whether approval and feedback effort are acceptable |
+
+## Controlled commitments and exclusions
+
+Lancara can commit to the agreed research process, evidence-linked output, human review, factual correction, delivery timing after complete inputs, and transparent disclosure of uncertainty and shortfalls.
+
+Lancara does not guarantee replies, meetings, qualified commercial conversations, pipeline value, tenders, projects, mandates, placements, contracts, revenue, or renewal.
+
+The current offers exclude:
+
+- Automated or Lancara-controlled outreach.
+- LinkedIn scraping or unverified personal data.
+- Contact-data waterfalls.
+- CRM synchronization or a customer dashboard.
+- Proposal writing, negotiation, closing, or service delivery.
+- Fabricated proof, personalization, urgency, or buyer intent.
+- Indiscriminate lead volume.
+
+## Validation measures
+
+Track separately:
+
+- Accounts screened and rejected.
+- Pursuit packages prepared, approved, edited, rejected, postponed, and launched.
+- Approval-to-launch time and reasons for non-launch.
+- Replies, relevant replies, qualified commercial conversations, and agreed next steps.
+- Customer-provided pipeline status without claiming revenue attribution.
+- Research, human-review, message-preparation, response-support, and revision time.
+- Variable data and tool cost.
+- Payment, continuation, second payment, renewal, or qualified referral.
+
+Opens, compliments, connection acceptances, and hypothetical interest are not validation evidence.
+
+## Long-term product direction
+
+Lancara may later operationalize validated playbooks through connected data collection, recurring monitoring, workflow assistance, CRM enrichment, dashboards, notifications, and customer-specific activation. These remain planned capabilities.
+
+The product should complement the customer's CRM and sales process, not replace them. Automation may nominate and prepare work; humans remain responsible for source verification, final qualification, stakeholder priority, commercial interpretation, outreach approval, and customer relationships.

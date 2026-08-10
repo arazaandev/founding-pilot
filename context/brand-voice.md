@@ -88,6 +88,10 @@ Never guarantee:
 * Human-reviewed recommendations.  
 * A reason to start the conversation.  
 * Why this account, why this service, and why now.
+* Build a repeatable path beyond referrals.
+* From credible evidence to an approved pursuit.
+
+Avoid claiming "predictable pipeline" until customer use, payment, and repeatability support it. Prefer language about a repeatable path, prepared pursuits, and observed learning.
 
 ### **Tone to avoid**
 

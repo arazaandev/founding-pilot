@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lancara Cold Outreach"
+  short_description: "Prepare evidence-backed manual outreach"
+  default_prompt: "Use $lancara-cold-outreach to prepare a concise evidence-backed pre-send email or LinkedIn sequence for Lancara without sending it."

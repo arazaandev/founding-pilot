@@ -1,0 +1,99 @@
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+      <RedirectBoundary>
+        <RedirectErrorBoundary router={{...}}>
+          <InnerLayoutRouter url="/apply" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+            <SegmentViewNode type="page" pagePath="apply/page...">
+              <SegmentTrieNode>
+              <ClientPageRoot Component={function Apply} serverProvidedParams={{...}}>
+                <Apply params={Promise} searchParams={Promise}>
+                  <Nav>
+                  <main>
+                    <section className="section">
+                      <div className="container ...">
+                        <div>
+                        <h1>
+                        <p>
+                        <p>
+                        <ol>
+                        <div>
+                        <form onSubmit={function onSubmit} noValidate={true}>
+                          <h2>
+                          <div className="field">
+                            <label>
+                            <input
+                              id="fullName"
+                              type="text"
+                              value=""
+                              onChange={function onChange}
+                              required={true}
+-                             style={{caret-color:"transparent"}}
+                            >
+                          <div className="field">
+                            <label>
+                            <input
+                              id="workEmail"
+                              type="email"
+                              value=""
+                              onChange={function onChange}
+                              required={true}
+-                             style={{caret-color:"transparent"}}
+                            >
+                          <div className="field">
+                            <label>
+                            <input
+                              id="jobTitle"
+                              type="text"
+                              value=""
+                              onChange={function onChange}
+                              required={true}
+-                             style={{caret-color:"transparent"}}
+                            >
+                          <div className="field">
+                            <label>
+                            <input
+                              id="companyName"
+                              type="text"
+                              value=""
+                              onChange={function onChange}
+                              required={true}
+-                             style={{caret-color:"transparent"}}
+                            >
+                          <div className="field">
+                            <label>
+                            <input
+                              id="companyWebsite"
+                              type="url"
+                              value=""
+                              onChange={function onChange}
+                              required={true}
+-                             style={{caret-color:"transparent"}}
+                            >
+                          <div className="honeypot" aria-hidden="true">
+                            <label>
+                            <input
+                              id="website"
+                              name="website"
+                              value=""
+                              onChange={function onChange}
+                              tabIndex={-1}
+                              autoComplete="off"
+-                             style={{caret-color:"transparent"}}
+                            >
+                          ...
+                  ...
+            ...
+          ...
+ 
