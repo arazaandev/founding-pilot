@@ -1,6 +1,6 @@
 # Lancara Next Actions
 
-Last updated: 7 August 2026
+Last updated: 19 August 2026
 
 ## Immediate objective
 
@@ -118,13 +118,15 @@ Compare recruitment and software or IT services using pain severity, frequency, 
 
 ### Now
 
-- Connect n8n MCP to Codex in a development sandbox
-- Define workflow naming, versioning, secrets, and Git export rules
+- Use the prepared Stage 0 operating specification for the first calibration workflow
+- Use the development-only Stage 1 manual packet runner only for supervised fictional or founder-verified inputs
+- Treat the Stage 1 contracts, pipeline, and Workflow V0 runbook as provisional until Gate A and real-brief review
+- Define development credential references only when approved providers are known; never store secrets in workflow exports
 - Do not encode unvalidated scoring or qualification logic
 
 ### After discovery
 
-Build Workflow V0 for internal research assistance.
+Revise the provisional contracts and development pipeline against observed evidence, source, brief, exclusion, cost, and human-review requirements. Approve a focused source-adapter or n8n implementation plan before connecting Workflow V0 to live sources.
 
 ### After real brief feedback
 

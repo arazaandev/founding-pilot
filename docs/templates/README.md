@@ -19,3 +19,16 @@ Do not add contacts without a specific reason the agency fits. Do not store unne
 - `total_production_minutes` includes research, human review, and revision time. Record variable data and tool costs even when they are zero.
 
 Do not infer a reply or meeting from an approved brief. Update those fields only after observed activity.
+
+## Stage 0 operating ledgers
+
+Use these vertical-neutral artifacts for one calibration batch:
+
+- `stage-0-playbook-template.md` configures one narrow, versioned customer playbook.
+- `stage-0-account-universe.csv` records canonical accounts, category verification, exclusions, and lifecycle state.
+- `stage-0-evidence-ledger.csv` records source-backed facts, provenance, verification, freshness, contradictions, time, and variable cost.
+- `stage-0-opportunity-ledger.csv` records signal and hypothesis links, uncertainty, separate human assessments, stakeholders, recommended action, and customer decision.
+
+Use stable account and evidence identifiers across the files. Separate multiple values inside one CSV cell with ` | ` and quote cells containing commas. Do not add personal contact data. The fictional walkthrough under `workflows/research-v0/examples/` shows how the records connect.
+
+`opportunity-feedback-record.csv` still contains recruitment-era field names and rejection reasons. For a non-recruitment calibration, adapt a customer-specific working copy manually and retain the original template until real use establishes a durable vertical-neutral replacement.

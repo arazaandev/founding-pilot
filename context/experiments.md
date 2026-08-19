@@ -1,6 +1,6 @@
 # Lancara Experiments
 
-Last updated: 5 August 2026
+Last updated: 19 August 2026
 
 This document records tests, assumptions, evidence, outcomes, and next decisions.
 
@@ -166,17 +166,23 @@ This document records tests, assumptions, evidence, outcomes, and next decisions
 
 ## Experiment 8 — n8n-assisted research workflow
 
-**Status:** Not started
+**Status:** Development-only supervised engine implemented; live evidence and customer tests not started
 
 **Assumption:** Repetitive evidence collection and brief preparation can be accelerated without removing human qualification.
 
 **Timing:**
 
-- Connect n8n MCP to Codex during Phase 1.5
-- Build Workflow V0 after discovery calls
-- Refine after real brief feedback
-- Productionize after payment
+- Use the supervised development runner only for fictional or founder-verified inputs before Gate A
+- Review provisional contracts after Gate A discovery and the first real calibration briefs
+- Approve any live source adapter or n8n orchestration separately
+- Productionize recurring operation only after payment and a production-readiness review
 
-**V0 scope:** Account intake, company normalization, approved-source collection, evidence extraction, deduplication, draft signal classification, research queue creation, brief drafting, and a human-review checkpoint.
+**Intended future V0 scope:** Account intake, company normalization, approved-source collection, evidence extraction, deduplication, draft signal classification, research queue creation, brief drafting, and a human-review checkpoint.
+
+**Prepared foundation, 18 August 2026:** A vertical-neutral Stage 0 operating specification, Stage 0-1 execution plan, strict provisional input/output contracts, fictional happy-path and failure-path fixtures, contract tests, and a Workflow V0 runbook were added to the repository. The package prevents automated activation and reserves final verification, qualification, stakeholder priority, recommended action, and customer-facing approval for humans.
+
+**Development execution, 18 August 2026:** A local TypeScript pipeline, manual packet adapter, process-local in-memory idempotency store, retry and safe-failure handling, evidence deduplication, estimated cost metrics, audit events, and CLI runner were implemented. One fictional account completed successfully and stopped at the required human-review checkpoint. Source enforcement is limited to approved source types; source locators are used as supplied for deduplication; exclusion keys remain supervised; and failed adapter attempts do not provide complete cost accounting. This execution validates the technical boundary only. It provides no evidence about source coverage, research accuracy, customer usefulness, willingness to pay, or production reliability.
+
+**Evidence still required before live adapters or workflow activation:** Complete Gate A discovery in one vertical, run the first manual calibration, revise the evidence and brief requirements from observed customer behaviour, and approve a focused source-adapter or n8n implementation.
 
 **Explicit exclusion:** Autonomous opportunity approval.

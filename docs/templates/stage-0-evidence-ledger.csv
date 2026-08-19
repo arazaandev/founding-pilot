@@ -1,0 +1,1 @@
+batch_id,account_id,evidence_id,observed_fact,source_url,source_identifier,source_type,published_at,observed_at,retrieved_at,excerpt,extraction_method,extraction_version,verification_status,freshness_status,contradictory_evidence_ids,source_limitation,content_hash,reviewer,reviewed_at,research_minutes,variable_cost_idr

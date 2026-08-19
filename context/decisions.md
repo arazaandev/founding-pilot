@@ -1,6 +1,6 @@
 # Lancara Decisions
 
-Last updated: 5 August 2026
+Last updated: 19 August 2026
 
 This document records material decisions and the reasoning behind them.
 
@@ -138,3 +138,11 @@ Recruitment remains one possible playbook and validation vertical.
 **Reason:** The public message, sample deliverable, and application must agree with the current two-vertical Gate A experiment without implying that multiple mature products or automated monitoring already exist. Additive fields and temporary dual writes provide a recoverable deployment sequence for the live funnel.
 
 **Implementation note:** The local implementation is verified on `website-vertical-neutral-upgrade`; database integration and preview deployment remain pending before production promotion.
+
+## 19. Permit a supervised development Workflow V0 before Gate A
+
+**Decision:** A local development-only pipeline may execute fictional or founder-supervised research packets before Gate A. It may validate contracts, enforce account, playbook, and approved source-type boundaries, deduplicate evidence, exercise retry and failure paths, record estimated metrics, and produce draft research output. It may not connect to live sources, persist customer opportunity data, qualify opportunities, prioritize stakeholders, recommend contact, activate downstream tools, or send outreach. Exclusion decisions remain supervised until real calibration work establishes the required engine behaviour.
+
+**Reason:** The founder explicitly requested Stage 0 and Stage 1 execution. A supervised adapter tests the technical control boundary without choosing unvalidated providers or replacing the manual learning required by discovery and real briefs.
+
+**Review condition:** Revisit the contracts and implementation after Gate A and the first real calibration briefs. Live adapters, persistent storage, n8n activation, and production operation still require separate approval and the relevant execution plans.

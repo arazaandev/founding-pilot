@@ -1,6 +1,6 @@
 # Lancara Current Status
 
-Last updated: 8 August 2026
+Last updated: 19 August 2026
 
 ## Company
 
@@ -107,6 +107,10 @@ Customer ICP
 Industry-specific rules should live inside configurable playbooks.
 
 n8n and Codex may be connected during the current phase for sandbox development. The first real workflow should be built only after initial customer interviews clarify the research requirements.
+
+Stage 0 now has a vertical-neutral playbook template, account-universe ledger, evidence ledger, opportunity ledger, operating specification, and fictional walkthrough. These artifacts are ready for founder-led use but have not been validated with a customer.
+
+Stage 1 now has a runnable development-only TypeScript pipeline. It accepts a supervised manual research packet, validates account and playbook boundaries, enforces approved source types, deduplicates evidence using the source URL or identifier as supplied, handles safe retries and failures, tracks estimated cost from successful adapter responses, returns audit events, and requires human review. Exclusion keys remain founder- or adapter-supervised rather than engine-enforced. Idempotency is process-local memory, does not provide persistent or concurrent execution protection, and resets between processes. No live source adapter, n8n workflow, Supabase opportunity storage, recurring monitoring, customer workspace, activation integration, or automated decision exists. Gate A discovery and real calibration evidence are still required before approving those components.
 
 ## Current phase name
 
