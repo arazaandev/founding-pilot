@@ -1,6 +1,6 @@
 # Lancara Experiments
 
-Last updated: 19 August 2026
+Last updated: 21 August 2026
 
 This document records tests, assumptions, evidence, outcomes, and next decisions.
 
@@ -186,3 +186,21 @@ This document records tests, assumptions, evidence, outcomes, and next decisions
 **Evidence still required before live adapters or workflow activation:** Complete Gate A discovery in one vertical, run the first manual calibration, revise the evidence and brief requirements from observed customer behaviour, and approve a focused source-adapter or n8n implementation.
 
 **Explicit exclusion:** Autonomous opportunity approval.
+
+---
+
+## Experiment 9 — Internal Opportunity Review Workspace V0
+
+**Status:** Development-only implementation complete; database and customer validation pending
+
+**Assumption:** A structured internal opportunity record and human-review history can make supervised Stage 1 output easier to inspect without turning Lancara into a contact database, automated qualification engine, or customer dashboard.
+
+**Implementation, 21 August 2026:** Added authenticated opportunity queue and detail routes, version-controlled review rules, a server-only repository, additive Supabase migration, optimistic record versions, atomic review/audit design, workflow-cost display, and a read-only fictional Harborline fallback.
+
+**Technical evidence:** The full Vitest suite passed 45 tests across eight files. Targeted ESLint, TypeScript, the Next.js production build, and 15 browser scenarios passed. One database-backed browser review scenario was skipped because no dedicated test database was enabled. Desktop and mobile fixture views were inspected with Playwright CLI.
+
+**Not tested or validated:** The migration was not applied to Supabase; no persistent review was observed; no real Stage 1 output was imported; no customer reviewed a brief; and no demand, usefulness, payment, repeatability, or delivery-economics claim is supported.
+
+**Next decision:** Use a dedicated non-production Supabase project to test migration and atomic review persistence only when the founder is ready to configure it. Revise the record fields after real calibration briefs and customer feedback rather than treating the provisional schema as validated.
+
+**Explicit exclusions:** Live collection, customer access, contact data, activation, outreach, CRM/Instantly integration, n8n production workflows, and recurring-monitoring claims.

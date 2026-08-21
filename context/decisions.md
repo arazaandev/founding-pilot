@@ -1,6 +1,6 @@
 # Lancara Decisions
 
-Last updated: 19 August 2026
+Last updated: 21 August 2026
 
 This document records material decisions and the reasoning behind them.
 
@@ -146,3 +146,13 @@ Recruitment remains one possible playbook and validation vertical.
 **Reason:** The founder explicitly requested Stage 0 and Stage 1 execution. A supervised adapter tests the technical control boundary without choosing unvalidated providers or replacing the manual learning required by discovery and real briefs.
 
 **Review condition:** Revisit the contracts and implementation after Gate A and the first real calibration briefs. Live adapters, persistent storage, n8n activation, and production operation still require separate approval and the relevant execution plans.
+
+## 20. Permit a development-only internal review workspace before Gate B
+
+**Decision:** The founder explicitly authorized Stage 2 Opportunity Review Workspace V0 before Gate B. The implementation may add authenticated internal queue and detail routes, structured opportunity persistence, human review, and immutable audit history. It must remain development-only, retain the existing human-decision boundary, and expose no customer access, automated qualification, contact database, activation, or outreach.
+
+**Reason:** Stage 1 now produces structured supervised output but has no persistent surface for the founder to inspect evidence, complete human qualification, or retain before/after review decisions. A narrow internal workspace provides operational value without asserting customer demand or automating commercial judgment.
+
+**Implementation boundary:** Use categorical assessments, keep commercial potential separate from evidence confidence, reject low-confidence `contact_now`, store stakeholder roles rather than contacts, keep all writes server-side, and use an unmistakable read-only fictional fixture when Supabase opportunity persistence is unavailable. The Stage 2 migration and persisted review flow still require a dedicated non-production database test before any production use.
+
+**Validation condition:** Building or technically testing the workspace does not satisfy Gate B. Gate B still requires real customers to review real opportunity briefs.

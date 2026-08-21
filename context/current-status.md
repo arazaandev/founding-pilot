@@ -1,6 +1,6 @@
 # Lancara Current Status
 
-Last updated: 19 August 2026
+Last updated: 21 August 2026
 
 ## Company
 
@@ -112,6 +112,8 @@ Stage 0 now has a vertical-neutral playbook template, account-universe ledger, e
 
 Stage 1 now has a runnable development-only TypeScript pipeline. It accepts a supervised manual research packet, validates account and playbook boundaries, enforces approved source types, deduplicates evidence using the source URL or identifier as supplied, handles safe retries and failures, tracks estimated cost from successful adapter responses, returns audit events, and requires human review. Exclusion keys remain founder- or adapter-supervised rather than engine-enforced. Idempotency is process-local memory, does not provide persistent or concurrent execution protection, and resets between processes. No live source adapter, n8n workflow, Supabase opportunity storage, recurring monitoring, customer workspace, activation integration, or automated decision exists. Gate A discovery and real calibration evidence are still required before approving those components.
 
+Stage 2 now has a development-only internal opportunity review workspace at `/admin/opportunities` and `/admin/opportunities/[id]`. It renders structured account, category, evidence, signal, hypothesis, uncertainty, stakeholder-role, workflow-version, cost, qualification, review, and audit records. Human-review rules are version-controlled, keep commercial potential separate from evidence confidence, and prevent low-confidence `contact_now` decisions. An additive Supabase migration and server-only repository were implemented, but the migration and persisted review flow were not executed against a test or production database. When persistence is absent or explicitly disabled for testing, the workspace shows an unmistakable read-only Harborline fixture and disables review writes. No source collection, customer access, contact database, activation, outreach, n8n workflow, CRM integration, or recurring monitoring was added.
+
 ## Current phase name
 
 **Phase 1.5 — Founder Operating System**
@@ -152,3 +154,16 @@ Implemented and locally verified on 8 August 2026:
 - The application schema, storage, routes, fictional walkthrough, and commercial terms were not changed.
 
 This update improves the offer hypothesis presented during Gate A. It does not establish demand, recurring usefulness, payment validation, repeatability, savings, buying intent, or guaranteed outcomes. No deployment was performed.
+
+## Stage 2 opportunity review workspace — local implementation
+
+Implemented and locally verified on 21 August 2026 on branch `codex/lancara-stage-2-review-workspace`:
+
+- Authenticated queue and complete opportunity-detail routes use the existing internal admin session.
+- A server-only repository boundary supports list, fetch, review write, review history, and audit history operations.
+- Migration `004_opportunity_review_workspace_v0.sql` defines the minimum customer, playbook, account, workflow-cost, evidence, signal, opportunity, review, and audit records with UUID keys, foreign keys, indexes, RLS, no public policies, and atomic review/audit versioning.
+- Review rules require a reviewer, rationale, separate assessments, recommended action, verify-next step, conditional rejection/postponement reasons, and optimistic record version.
+- Supabase-free fixture mode is explicitly fictional and read-only; it cannot be mistaken for persistence.
+- The complete Vitest suite passed 45 tests across eight files. Targeted ESLint, TypeScript, the Next.js production build, and 15 browser tests passed; one dedicated test-database review test was skipped because no test database was enabled. Desktop and 390px mobile fixture views were also inspected in a real browser.
+
+The SQL migration received static constraint and syntax review only. It was not applied to Supabase, no persisted review was observed, and no production data was used. Building the workspace does not reach Gate B; real customers still need to review real opportunity briefs.

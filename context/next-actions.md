@@ -1,6 +1,6 @@
 # Lancara Next Actions
 
-Last updated: 19 August 2026
+Last updated: 21 August 2026
 
 ## Immediate objective
 
@@ -13,6 +13,12 @@ Do not begin another broad product-development phase before obtaining behavioura
 The local vertical-neutral website now includes a guided fictional opportunity-brief walkthrough near the homepage promise. This improves the explanation of the current manual deliverable but does not change the validation gate or displace founder-led discovery.
 
 The immediate commercial priority remains comparable outreach and qualified discovery conversations. Before production promotion, continue the existing migration, integration, authenticated-record, preview-deployment, and production-checklist verification; include this walkthrough in the preview review.
+
+## Status note — 21 August 2026
+
+The Stage 2 Opportunity Review Workspace V0 is implemented locally as an authenticated, development-only internal tool. It includes an additive opportunity migration, server-only repository, human-review and audit rules, and a read-only Harborline fallback. The migration and persisted review path have not been exercised against Supabase, and the workspace has not been deployed or reviewed by a customer.
+
+This implementation does not change the immediate commercial priority or advance Gate B. Continue category-verified outreach, qualified discovery, manual calibration preparation, and real brief review before treating the Stage 2 fields or interface as validated.
 
 ## Priority 1 — Complete Founder Discovery Operations
 
@@ -121,6 +127,8 @@ Compare recruitment and software or IT services using pain severity, frequency, 
 - Use the prepared Stage 0 operating specification for the first calibration workflow
 - Use the development-only Stage 1 manual packet runner only for supervised fictional or founder-verified inputs
 - Treat the Stage 1 contracts, pipeline, and Workflow V0 runbook as provisional until Gate A and real-brief review
+- Use the Stage 2 workspace only as a development-only internal review surface; fixture mode is read-only and not persistence
+- Apply migration `004` only to a dedicated non-production Supabase project, then test atomic review and audit persistence before considering any production use
 - Define development credential references only when approved providers are known; never store secrets in workflow exports
 - Do not encode unvalidated scoring or qualification logic
 
