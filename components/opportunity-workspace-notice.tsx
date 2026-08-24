@@ -1,12 +1,19 @@
 import { FICTIONAL_DEVELOPMENT_NOTICE } from "@/lib/opportunity-review/contracts";
 
-export function OpportunityWorkspaceNotice({ fictional }: { fictional: boolean }) {
+export function OpportunityWorkspaceNotice({
+  fictional,
+  persistenceEnabled,
+}: {
+  fictional: boolean;
+  persistenceEnabled: boolean;
+}) {
   return fictional ? (
     <aside className="opportunity-mode-notice fictional" aria-label="Fictional data notice">
       <strong>{FICTIONAL_DEVELOPMENT_NOTICE}</strong>
       <p>
-        Supabase opportunity persistence is not configured. This fixture is read-only, and review
-        actions are disabled.
+        {persistenceEnabled
+          ? "This synthetic record is stored only in the dedicated development database. Review actions affect development data, not a customer opportunity."
+          : "Supabase opportunity persistence is not configured. This fixture is read-only, and review actions are disabled."}
       </p>
     </aside>
   ) : (

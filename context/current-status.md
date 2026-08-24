@@ -1,6 +1,6 @@
 # Lancara Current Status
 
-Last updated: 21 August 2026
+Last updated: 24 August 2026
 
 ## Company
 
@@ -112,7 +112,7 @@ Stage 0 now has a vertical-neutral playbook template, account-universe ledger, e
 
 Stage 1 now has a runnable development-only TypeScript pipeline. It accepts a supervised manual research packet, validates account and playbook boundaries, enforces approved source types, deduplicates evidence using the source URL or identifier as supplied, handles safe retries and failures, tracks estimated cost from successful adapter responses, returns audit events, and requires human review. Exclusion keys remain founder- or adapter-supervised rather than engine-enforced. Idempotency is process-local memory, does not provide persistent or concurrent execution protection, and resets between processes. No live source adapter, n8n workflow, Supabase opportunity storage, recurring monitoring, customer workspace, activation integration, or automated decision exists. Gate A discovery and real calibration evidence are still required before approving those components.
 
-Stage 2 now has a development-only internal opportunity review workspace at `/admin/opportunities` and `/admin/opportunities/[id]`. It renders structured account, category, evidence, signal, hypothesis, uncertainty, stakeholder-role, workflow-version, cost, qualification, review, and audit records. Human-review rules are version-controlled, keep commercial potential separate from evidence confidence, and prevent low-confidence `contact_now` decisions. An additive Supabase migration and server-only repository were implemented, but the migration and persisted review flow were not executed against a test or production database. When persistence is absent or explicitly disabled for testing, the workspace shows an unmistakable read-only Harborline fixture and disables review writes. No source collection, customer access, contact database, activation, outreach, n8n workflow, CRM integration, or recurring monitoring was added.
+Stage 2 now has a development-only internal opportunity review workspace at `/admin/opportunities` and `/admin/opportunities/[id]`. It renders structured account, category, evidence, signal, hypothesis, uncertainty, stakeholder-role, workflow-version, cost, qualification, review, and audit records. Human-review rules are version-controlled, keep commercial potential separate from evidence confidence, and prevent low-confidence `contact_now` decisions. The additive schema, server-only repository, atomic review/audit flow, optimistic conflicts, authentication, anonymous RLS denial, and desktop/mobile browser flow were verified against the dedicated non-production Supabase project `lancara-stage2-development` using only synthetic Harborline data. When persistence is absent or explicitly disabled for testing, the workspace shows an unmistakable read-only Harborline fixture and disables review writes. No production migration, real data, source collection, customer access, contact database, activation, outreach, n8n workflow, CRM integration, recurring monitoring, application deployment, push, or pull request was added.
 
 ## Current phase name
 
@@ -157,13 +157,13 @@ This update improves the offer hypothesis presented during Gate A. It does not e
 
 ## Stage 2 opportunity review workspace — local implementation
 
-Implemented and locally verified on 21 August 2026 on branch `codex/lancara-stage-2-review-workspace`:
+Implemented locally on 21 August and persistence-verified on 24 August 2026 on branch `codex/lancara-stage-2-review-workspace`:
 
 - Authenticated queue and complete opportunity-detail routes use the existing internal admin session.
 - A server-only repository boundary supports list, fetch, review write, review history, and audit history operations.
-- Migration `004_opportunity_review_workspace_v0.sql` defines the minimum customer, playbook, account, workflow-cost, evidence, signal, opportunity, review, and audit records with UUID keys, foreign keys, indexes, RLS, no public policies, and atomic review/audit versioning.
+- Migration `004_opportunity_review_workspace_v0.sql` defines the minimum customer, playbook, account, workflow-cost, evidence, signal, opportunity, review, and audit records with UUID keys, foreign keys, indexes, RLS, no public policies, and atomic review/audit versioning. Additive migration `005_opportunity_review_conflict_sqlstate.sql` makes observed stale-version conflicts return deterministically through PostgREST instead of being retried as serialization failures.
 - Review rules require a reviewer, rationale, separate assessments, recommended action, verify-next step, conditional rejection/postponement reasons, and optimistic record version.
 - Supabase-free fixture mode is explicitly fictional and read-only; it cannot be mistaken for persistence.
-- The complete Vitest suite passed 45 tests across eight files. Targeted ESLint, TypeScript, the Next.js production build, and 15 browser tests passed; one dedicated test-database review test was skipped because no test database was enabled. Desktop and 390px mobile fixture views were also inspected in a real browser.
+- Against the dedicated project, catalog verification observed 11 tables, 25 indexes, 17 foreign keys, asserted constraints and trigger/function properties, RLS on all 11 tables, and zero policies. The complete database-enabled Vitest suite passed 52 tests across nine files. Database browser verification passed four scenarios, fixture opportunity verification passed four, and the remaining public/application browser verification passed 11; mode-inapplicable cases were explicitly skipped. Targeted ESLint, TypeScript, the production build, migration checks, credential/prohibited-capability scans, and desktop/390px responsive checks passed.
 
-The SQL migration received static constraint and syntax review only. It was not applied to Supabase, no persisted review was observed, and no production data was used. Building the workspace does not reach Gate B; real customers still need to review real opportunity briefs.
+Migrations `001`–`005` were applied only to `lancara-stage2-development` (`icchhxbuxuqzyxuwexyu`), and the linked dry run ended up to date. The fixed synthetic `harborline.example` record finished at version 3 with two immutable reviews and three audit events. No production data was used. Technical verification does not reach Gate B; real customers still need to review real opportunity briefs.

@@ -10,6 +10,13 @@ const migrationPath = join(
   "004_opportunity_review_workspace_v0.sql",
 );
 const sql = readFileSync(migrationPath, "utf8");
+const conflictMigrationPath = join(
+  process.cwd(),
+  "supabase",
+  "migrations",
+  "005_opportunity_review_conflict_sqlstate.sql",
+);
+const conflictSql = readFileSync(conflictMigrationPath, "utf8");
 
 const requiredTables = [
   "opportunity_customers",
@@ -49,6 +56,13 @@ describe("Stage 2 migration contract", () => {
     expect(sql).toContain("new.previous_value := jsonb_build_object");
     expect(sql).toContain("new.new_value := jsonb_build_object");
     expect(sql).toContain("insert into public.opportunity_audit_events");
+  });
+
+  it("uses a non-retry SQLSTATE for optimistic conflicts after live verification", () => {
+    expect(conflictSql).toContain("create or replace function public.apply_opportunity_review_v0");
+    expect(conflictSql).toContain("message = 'OPPORTUNITY_VERSION_CONFLICT'");
+    expect(conflictSql).toContain("errcode = 'P0001'");
+    expect(conflictSql).not.toContain("errcode = '40001'");
   });
 
   it("does not introduce prohibited contact, campaign, mailbox, or billing tables", () => {

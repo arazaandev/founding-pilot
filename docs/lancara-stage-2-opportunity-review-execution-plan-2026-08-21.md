@@ -1,9 +1,9 @@
 # Lancara Stage 2 Opportunity Review Workspace V0
 
-Status: Complete
+Status: Complete — dedicated non-production persistence verified
 Owner: Lancara founder
 Created: 21 August 2026
-Last updated: 21 August 2026
+Last updated: 24 August 2026
 
 ## 1. Objective
 
@@ -325,7 +325,7 @@ Customer or operational acceptance still requires real brief review at Gate B; t
 | Fixture mode is mistaken for persistence | Medium | High | Prominent read-only state on queue, detail, and review form; no mutable fixture repository in application code |
 | Review and audit diverge | Low | High | Apply opportunity update and audit event from an atomic database trigger and mirror it in repository tests |
 | Unvalidated schema hardens provisional Stage 1 assumptions | Medium | High | Store only required Stage 0/1 fields, version records, and revisit after real briefs |
-| Database migration is not exercised against PostgreSQL | Medium | Medium | Report this explicitly and require a dedicated test database before production use |
+| Non-production verification is mistaken for production readiness | Medium | High | Record the dedicated project identity and test evidence; keep production migration, deployment, and customer access separately prohibited |
 | Service-role credential reaches client code | Low | High | Mark data layer server-only and scan client output/source references |
 | A contact or activation feature enters through UI wording | Low | High | Scope scan and no Send, Enrol, Activate, or Contact control |
 
@@ -339,6 +339,13 @@ Customer or operational acceptance still requires real brief review at Gate B; t
 - 21 August 2026 — Added domain, repository, route-handler, migration, security-boundary, and browser coverage. The complete Vitest suite passed 45 tests across eight files; targeted ESLint, TypeScript, and the Next.js production build passed; 15 browser tests passed and one database-backed scenario was skipped because no test database was enabled.
 - 21 August 2026 — Inspected the authenticated fictional queue and detail at desktop and 390px mobile widths in a real browser. The development-data notice, evidence chain, disabled fixture controls, and responsive layout were visible without horizontal overflow.
 - 21 August 2026 — Confirmed the migration and persistent review path remain unexecuted. No customer, production, source-provider, contact, outreach, activation, deployment, push, or pull request work was performed.
+- 24 August 2026 — Confirmed branch `codex/lancara-stage-2-review-workspace` at the expected starting commit `1e96181b7ff51689b69e7a2fbcd3e0076d10be08`, preserved the unrelated `.pnpm-store/` and `.site-build/` artifacts, and selected the dedicated non-production Supabase project `lancara-stage2-development` (`icchhxbuxuqzyxuwexyu`). The separate Stage 2 environment contained all three required variables, selected that project, and did not enable fixture mode; values were not printed or committed.
+- 24 August 2026 — Applied migrations `001`–`004` to the empty dedicated project. Catalog verification observed 11 Stage 2 tables, 25 indexes, 17 foreign keys, all asserted constraints, the enabled atomic-review trigger, its security-definer function with fixed `public` search path, RLS enabled on every Stage 2 table, and zero policies.
+- 24 August 2026 — Seeded only the fixed synthetic Harborline record on `harborline.example`. The seed began at record version 1 with no reviews and one import audit event.
+- 24 August 2026 — Observed that SQLSTATE `40001` caused PostgREST to retry a deliberately stale write instead of returning the intended optimistic conflict. Added and applied additive migration `005_opportunity_review_conflict_sqlstate.sql`, changing only that conflict to SQLSTATE `P0001`; the API then returned the expected conflict without retrying.
+- 24 August 2026 — Database integration checks passed for queue and detail reads, successful review persistence, atomic review/audit creation, stale-version rejection, invalid decision combinations, rollback when the review or audit write failed, unauthenticated API rejection, and anonymous RLS denial. Transactional SQL checks rolled back their mutations; final browser and repository runs left the synthetic record at version 3 with two reviews and three audit events.
+- 24 August 2026 — The complete database-enabled Vitest run passed 52 tests across nine files. The database-backed browser run passed four scenarios with three fixture-only scenarios skipped; the fixture opportunity run passed four with three database-only scenarios skipped; the remaining public and application browser run passed 11. Desktop and 390px persisted layouts had no horizontal overflow, and the persisted synthetic record displayed the exact fictional-data notice.
+- 24 August 2026 — Targeted ESLint, TypeScript, the Next.js production build, linked migration history, migration dry run, catalog SQL, transactional database SQL, `git diff --check`, credential scan, prohibited-capability scan, and client-bundle service-role scan passed. No production project or data, deployment, source provider, contact, outreach, activation, push, or pull request was used.
 
 ## 14. Decision log
 
@@ -363,6 +370,9 @@ Customer or operational acceptance still requires real brief review at Gate B; t
 - Decision: add `STAGE2_FORCE_FIXTURE_MODE=true` as an explicit read-only test switch.
   - Reason: browser verification showed that an existing local Supabase configuration can make an otherwise isolated fixture run ambiguous. The switch selects the fictional fixture before creating a persistent repository and never enables writes.
   - Alternatives rejected: deleting or overriding local credentials; silently falling back after a configured database error.
+- Decision: use SQLSTATE `P0001` with the stable `OPPORTUNITY_VERSION_CONFLICT` message for optimistic conflicts.
+  - Reason: observed PostgREST behaviour retried SQLSTATE `40001`, preventing a prompt and deterministic 409 response for an expected stale human-review submission.
+  - Alternatives rejected: retaining the retriable serialization code; removing optimistic conflict detection.
 
 ## 15. Completion criteria
 
@@ -385,7 +395,7 @@ Customer or operational acceptance still requires real brief review at Gate B; t
 - Conduct comparable discovery and complete Gate A before treating provisional record fields as stable.
 - Deliver and review three real calibration briefs to test Gate B.
 - Revisit evidence, qualification, and review fields using observed customer decisions.
-- Configure and run migration/integration tests against a dedicated non-production Supabase project.
+- Keep the verified dedicated project isolated from the existing main project; repeat the database suite after any persistence-schema or repository change.
 - Define per-user authentication, customer isolation, retention, backup, and recovery before any production or customer access.
 - Design a supervised Stage 1-to-Stage 2 import only after real calibration clarifies the contract.
 - Consider recurring monitoring, production reliability, and integrations only after the relevant validation and payment gates.
@@ -393,6 +403,6 @@ Customer or operational acceptance still requires real brief review at Gate B; t
 
 ## 17. Operational handoff
 
-Persistent mode requires the existing `ADMIN_PASSWORD`, `NEXT_PUBLIC_SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY` server configuration plus migration `004_opportunity_review_workspace_v0.sql` applied to a dedicated non-production Supabase project. `STAGE2_FORCE_FIXTURE_MODE=true` deliberately selects the fictional read-only workspace, and the default browser configuration uses that switch unless `STAGE2_E2E_USE_TEST_DB=true` is supplied with `STAGE2_E2E_OPPORTUNITY_ID`.
+Persistent mode requires `ADMIN_PASSWORD`, `NEXT_PUBLIC_SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY` in a process-isolated environment for the intended project, plus migrations `001`–`005`. `STAGE2_FORCE_FIXTURE_MODE=true` deliberately selects the fictional read-only workspace, and the default browser configuration uses that switch unless `STAGE2_E2E_USE_TEST_DB=true` is supplied with `STAGE2_E2E_OPPORTUNITY_ID`.
 
-The migration received static constraint and syntax-oriented review only. It was not executed against PostgreSQL or Supabase, so atomic trigger behaviour and the database-backed browser review remain required follow-up checks. The schema is provisional until Gate B feedback from real opportunity briefs. The local implementation does not advance the validation gate.
+Migrations `001`–`005`, the minimum Harborline seed, catalog assertions, transactional persistence checks, service-role repository integration, anonymous RLS checks, authenticated API conflict handling, and the database-backed desktop and 390px browser flow were executed against only `lancara-stage2-development` (`icchhxbuxuqzyxuwexyu`). The linked migration dry run was empty after application. The schema remains provisional until Gate B feedback from real opportunity briefs; shared-password authentication, backup/recovery, production promotion, customer isolation, and real Stage 1 imports were not tested. This technical verification does not advance the validation gate.

@@ -1,6 +1,6 @@
 # Lancara Experiments
 
-Last updated: 21 August 2026
+Last updated: 24 August 2026
 
 This document records tests, assumptions, evidence, outcomes, and next decisions.
 
@@ -191,16 +191,16 @@ This document records tests, assumptions, evidence, outcomes, and next decisions
 
 ## Experiment 9 — Internal Opportunity Review Workspace V0
 
-**Status:** Development-only implementation complete; database and customer validation pending
+**Status:** Development-only implementation and non-production persistence verification complete; customer validation pending
 
 **Assumption:** A structured internal opportunity record and human-review history can make supervised Stage 1 output easier to inspect without turning Lancara into a contact database, automated qualification engine, or customer dashboard.
 
 **Implementation, 21 August 2026:** Added authenticated opportunity queue and detail routes, version-controlled review rules, a server-only repository, additive Supabase migration, optimistic record versions, atomic review/audit design, workflow-cost display, and a read-only fictional Harborline fallback.
 
-**Technical evidence:** The full Vitest suite passed 45 tests across eight files. Targeted ESLint, TypeScript, the Next.js production build, and 15 browser scenarios passed. One database-backed browser review scenario was skipped because no dedicated test database was enabled. Desktop and mobile fixture views were inspected with Playwright CLI.
+**Technical evidence, 24 August 2026:** Migrations `001`–`005` and a fixed fictional Harborline seed were applied only to dedicated project `lancara-stage2-development`. Catalog, transaction, repository, API, authentication, anonymous RLS, atomicity, rollback, optimistic-conflict, desktop, and 390px browser checks passed. The database-enabled Vitest run passed 52 tests across nine files; database browser mode passed four scenarios, fixture opportunity mode passed four, and the remaining public/application browser run passed 11. Targeted ESLint, TypeScript, the production build, migration checks, and credential/capability scans passed.
 
-**Not tested or validated:** The migration was not applied to Supabase; no persistent review was observed; no real Stage 1 output was imported; no customer reviewed a brief; and no demand, usefulness, payment, repeatability, or delivery-economics claim is supported.
+**Not tested or validated:** No production migration or deployment was performed; no real Stage 1 output was imported; no customer reviewed a brief; shared-password access was not promoted to a production authorization model; and no demand, usefulness, payment, repeatability, or delivery-economics claim is supported.
 
-**Next decision:** Use a dedicated non-production Supabase project to test migration and atomic review persistence only when the founder is ready to configure it. Revise the record fields after real calibration briefs and customer feedback rather than treating the provisional schema as validated.
+**Next decision:** Keep the dedicated project isolated for regression verification, and revise the provisional record fields after real calibration briefs and customer feedback rather than treating technical persistence success as customer validation.
 
 **Explicit exclusions:** Live collection, customer access, contact data, activation, outreach, CRM/Instantly integration, n8n production workflows, and recurring-monitoring claims.

@@ -60,7 +60,7 @@ export default async function OpportunityRecord({
   const id = parsedId.data;
 
   const repository = getPersistentOpportunityRepository();
-  const fictional = !repository;
+  const fixtureMode = !repository;
   let detail: OpportunityDetail | null = null;
   let reviews: OpportunityReview[] = [];
   let auditEvents: OpportunityAuditEvent[] = [];
@@ -105,6 +105,7 @@ export default async function OpportunityRecord({
 
   if (!detail) notFound();
   const { summary, account, customer, playbook, workflowRun, pattern } = detail;
+  const fictional = fixtureMode || summary.fictional || customer.fictional;
 
   return (
     <main>
@@ -137,7 +138,10 @@ export default async function OpportunityRecord({
             </dl>
           </div>
 
-          <OpportunityWorkspaceNotice fictional={fictional} />
+          <OpportunityWorkspaceNotice
+            fictional={fictional}
+            persistenceEnabled={Boolean(repository)}
+          />
 
           <nav className="record-jump-nav" aria-label="Opportunity record sections">
             <a href="#account">Account</a>

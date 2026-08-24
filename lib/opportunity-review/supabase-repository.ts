@@ -43,6 +43,7 @@ function relatedRow(value: unknown): DatabaseRow {
 
 function toSummary(row: DatabaseRow, accountInput?: DatabaseRow): OpportunitySummary {
   const account = accountInput ?? relatedRow(row.account);
+  const customer = relatedRow(account.customer);
   return opportunitySummarySchema.parse({
     id: row.id,
     accountName: account.canonical_name,
@@ -58,7 +59,7 @@ function toSummary(row: DatabaseRow, accountInput?: DatabaseRow): OpportunitySum
     lastReviewedAt: row.last_reviewed_at,
     humanReviewRequired: row.human_review_required,
     recordVersion: row.record_version,
-    fictional: false,
+    fictional: customer.is_fictional === true,
   });
 }
 
@@ -116,7 +117,11 @@ const summaryFields = `
   last_reviewed_at,
   human_review_required,
   record_version,
-  account:opportunity_accounts!opportunities_account_fk(canonical_name, canonical_domain)
+  account:opportunity_accounts!opportunities_account_fk(
+    canonical_name,
+    canonical_domain,
+    customer:opportunity_customers!opportunity_accounts_customer_fk(is_fictional)
+  )
 `;
 
 export class SupabaseOpportunityRepository implements OpportunityRepository {
@@ -229,7 +234,7 @@ export class SupabaseOpportunityRepository implements OpportunityRepository {
     }
 
     return opportunityDetailSchema.parse({
-      summary: toSummary(opportunity, account),
+      summary: toSummary(opportunity, { ...account, customer }),
       customer: {
         id: customer.id,
         key: customer.customer_key,

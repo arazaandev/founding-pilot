@@ -31,6 +31,7 @@ test("unauthenticated opportunity pages redirect to admin login", async ({ page 
 });
 
 test("authenticated queue shows the fictional read-only development boundary", async ({ page }) => {
+  test.skip(persistenceEnabled, "Fixture-only read boundary scenario.");
   await login(page);
   await page.goto("/admin/opportunities");
 
@@ -45,6 +46,7 @@ test("authenticated queue shows the fictional read-only development boundary", a
 test("opportunity detail preserves evidence, uncertainty, audit, and disabled review state", async ({
   page,
 }) => {
+  test.skip(persistenceEnabled, "Fixture-only read boundary scenario.");
   await login(page);
   await page.goto(`/admin/opportunities/${HARBORLINE_OPPORTUNITY_ID}`);
 
@@ -63,6 +65,7 @@ test("opportunity detail preserves evidence, uncertainty, audit, and disabled re
 });
 
 test("mobile queue and detail remain within the viewport", async ({ page }) => {
+  test.skip(persistenceEnabled, "Fixture-only responsive scenario.");
   await page.setViewportSize({ width: 390, height: 844 });
   await login(page);
   await page.goto("/admin/opportunities");
@@ -76,6 +79,34 @@ test("mobile queue and detail remain within the viewport", async ({ page }) => {
   await expectNoHorizontalOverflow(page);
 });
 
+test("configured test database rejects an unauthenticated review mutation", async ({ request }) => {
+  test.skip(
+    !persistenceEnabled,
+    "Requires STAGE2_E2E_USE_TEST_DB=true and a seeded STAGE2_E2E_OPPORTUNITY_ID.",
+  );
+
+  const response = await request.patch(
+    `/api/admin/opportunities/${persistentTestOpportunityId}/reviews`,
+    {
+      data: {
+        reviewer: "unauthenticated-browser-reviewer",
+        decision: "approve",
+        decisionRationale:
+          "This unauthenticated fictional review must be rejected before persistence access.",
+        commercialPotential: "medium",
+        evidenceConfidence: "medium",
+        recommendedAction: "verify_first",
+        verifyNext: ["Authenticate before reviewing the fictional opportunity"],
+        resolutionReason: null,
+        nextReviewAt: null,
+        expectedVersion: 1,
+      },
+    },
+  );
+
+  expect(response.status()).toBe(401);
+});
+
 test("configured test database validates and persists a human review", async ({ page }) => {
   test.skip(
     !persistenceEnabled,
@@ -83,7 +114,17 @@ test("configured test database validates and persists a human review", async ({ 
   );
 
   await login(page);
+  await page.goto("/admin/opportunities");
+  await expect(page.getByRole("link", { name: "Harborline Manufacturing" })).toBeVisible();
+  await expect(page.getByText(FICTIONAL_DEVELOPMENT_NOTICE, { exact: true })).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+
   await page.goto(`/admin/opportunities/${persistentTestOpportunityId}`);
+  await expect(page.getByText(FICTIONAL_DEVELOPMENT_NOTICE, { exact: true })).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  const recordVersionLabel = await page.getByText(/^Record v\d+$/).first().textContent();
+  const openedRecordVersion = Number(recordVersionLabel?.match(/\d+/)?.[0]);
+  expect(openedRecordVersion).toBeGreaterThan(0);
   await page.getByLabel("Reviewer").fill("browser-test-reviewer");
   await page.getByLabel("Decision", { exact: true }).selectOption("approve");
   await page
@@ -102,4 +143,44 @@ test("configured test database validates and persists a human review", async ({ 
   await page.getByRole("button", { name: "Save human review" }).click();
   await expect(page.getByText("Review saved with a new audit event.")).toBeVisible();
   await expect(page.getByText(/browser-test-reviewer/).first()).toBeVisible();
+
+  const staleResponse = await page.context().request.patch(
+    `/api/admin/opportunities/${persistentTestOpportunityId}/reviews`,
+    {
+      data: {
+        reviewer: "browser-stale-reviewer",
+        decision: "edit",
+        decisionRationale:
+          "This fictional browser request intentionally uses the version opened before saving.",
+        commercialPotential: "medium",
+        evidenceConfidence: "medium",
+        recommendedAction: "monitor",
+        verifyNext: ["Refresh the fictional opportunity before another review"],
+        resolutionReason: null,
+        nextReviewAt: null,
+        expectedVersion: openedRecordVersion,
+      },
+    },
+  );
+  expect(staleResponse.status()).toBe(409);
+});
+
+test("configured test database remains usable at a 390px viewport", async ({ page }) => {
+  test.skip(
+    !persistenceEnabled,
+    "Requires STAGE2_E2E_USE_TEST_DB=true and a seeded STAGE2_E2E_OPPORTUNITY_ID.",
+  );
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await login(page);
+  await page.goto("/admin/opportunities");
+  await expect(page.getByRole("link", { name: "Harborline Manufacturing" })).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+
+  await page.goto(`/admin/opportunities/${persistentTestOpportunityId}`);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Harborline Manufacturing" }),
+  ).toBeVisible();
+  await expect(page.getByText(FICTIONAL_DEVELOPMENT_NOTICE, { exact: true })).toBeVisible();
+  await expectNoHorizontalOverflow(page);
 });

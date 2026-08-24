@@ -1,6 +1,6 @@
 # Lancara Next Actions
 
-Last updated: 21 August 2026
+Last updated: 24 August 2026
 
 ## Immediate objective
 
@@ -19,6 +19,12 @@ The immediate commercial priority remains comparable outreach and qualified disc
 The Stage 2 Opportunity Review Workspace V0 is implemented locally as an authenticated, development-only internal tool. It includes an additive opportunity migration, server-only repository, human-review and audit rules, and a read-only Harborline fallback. The migration and persisted review path have not been exercised against Supabase, and the workspace has not been deployed or reviewed by a customer.
 
 This implementation does not change the immediate commercial priority or advance Gate B. Continue category-verified outreach, qualified discovery, manual calibration preparation, and real brief review before treating the Stage 2 fields or interface as validated.
+
+## Status note — 24 August 2026
+
+Stage 2 migration, repository persistence, atomic review/audit behaviour, optimistic conflicts, authentication, anonymous RLS denial, and desktop/mobile browser behaviour are now verified with synthetic Harborline data on the isolated non-production project `lancara-stage2-development`. The existing main project was not used or changed.
+
+This closes the dedicated database-verification prerequisite only. It does not authorize production promotion, replace customer discovery, or advance Gate A or Gate B.
 
 ## Priority 1 — Complete Founder Discovery Operations
 
@@ -128,7 +134,7 @@ Compare recruitment and software or IT services using pain severity, frequency, 
 - Use the development-only Stage 1 manual packet runner only for supervised fictional or founder-verified inputs
 - Treat the Stage 1 contracts, pipeline, and Workflow V0 runbook as provisional until Gate A and real-brief review
 - Use the Stage 2 workspace only as a development-only internal review surface; fixture mode is read-only and not persistence
-- Apply migration `004` only to a dedicated non-production Supabase project, then test atomic review and audit persistence before considering any production use
+- Keep the verified Stage 2 project isolated from the existing main project and rerun its database checks after any persistence change; do not promote the schema to production without separate authorization and readiness work
 - Define development credential references only when approved providers are known; never store secrets in workflow exports
 - Do not encode unvalidated scoring or qualification logic
 

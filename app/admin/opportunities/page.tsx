@@ -42,7 +42,7 @@ export default async function OpportunityQueue({ searchParams }: { searchParams:
     freshness: allowedValue(query.freshness, ["current", "stale", "unknown"] as const),
   };
   const repository = getPersistentOpportunityRepository();
-  const fictional = !repository;
+  const fixtureMode = !repository;
 
   let opportunities;
   try {
@@ -72,6 +72,8 @@ export default async function OpportunityQueue({ searchParams }: { searchParams:
       </main>
     );
   }
+  const includesFictionalRecords =
+    fixtureMode || opportunities.some((opportunity) => opportunity.fictional);
 
   return (
     <main>
@@ -93,7 +95,10 @@ export default async function OpportunityQueue({ searchParams }: { searchParams:
             </Link>
           </div>
 
-          <OpportunityWorkspaceNotice fictional={fictional} />
+          <OpportunityWorkspaceNotice
+            fictional={includesFictionalRecords}
+            persistenceEnabled={Boolean(repository)}
+          />
 
           <form className="opportunity-filters" method="get" aria-label="Opportunity filters">
             <div className="field">
@@ -206,7 +211,7 @@ export default async function OpportunityQueue({ searchParams }: { searchParams:
             <div className="opportunity-empty-state">
               <h2>No opportunities match this view</h2>
               <p>
-                {fictional
+                {fixtureMode
                   ? "Clear the filters to restore the read-only fictional fixture."
                   : "No Stage 1 opportunity output has been imported for these filters."}
               </p>
