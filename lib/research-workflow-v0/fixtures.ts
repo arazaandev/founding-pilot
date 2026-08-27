@@ -2,7 +2,7 @@ import { REQUIRED_HUMAN_DECISIONS } from "./contracts";
 import type { ResearchWorkItem, ResearchWorkResult } from "./contracts";
 
 export const happyPathWorkItem: ResearchWorkItem = {
-  contractVersion: "0.1.0",
+  contractVersion: "0.2.0",
   runId: "00000000-0000-4000-8000-000000000001",
   customerId: "10000000-0000-4000-8000-000000000001",
   playbookVersionId: "northstar-cloud/cloud-modernization/v0.1",
@@ -23,11 +23,15 @@ export const happyPathWorkItem: ResearchWorkItem = {
 };
 
 export const happyPathWorkResult: ResearchWorkResult = {
-  contractVersion: "0.1.0",
+  contractVersion: "0.2.0",
   runId: happyPathWorkItem.runId,
-  workflowVersion: "research-v0.1.0",
+  workflowVersion: "research-v0.2.0",
+  customerId: happyPathWorkItem.customerId,
+  playbookVersionId: happyPathWorkItem.playbookVersionId,
+  approvedSourceTypes: happyPathWorkItem.approvedSourceTypes,
   results: [
     {
+      recordVersion: 1,
       account: happyPathWorkItem.accounts[0],
       categoryVerification: {
         status: "eligible",
@@ -50,6 +54,7 @@ export const happyPathWorkResult: ResearchWorkResult = {
           extractionVersion: "extractor-v0.1",
           verificationStatus: "needs_review",
           freshnessStatus: "unknown",
+          limitations: ["The fictional page does not establish a live operating company."],
           contradictoryEvidenceIds: [],
           contentHash: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         },
@@ -67,6 +72,7 @@ export const happyPathWorkResult: ResearchWorkResult = {
           extractionVersion: "extractor-v0.1",
           verificationStatus: "needs_review",
           freshnessStatus: "current",
+          limitations: ["The listings do not say whether the roles are new or replacements."],
           contradictoryEvidenceIds: [],
           contentHash: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
         },
@@ -122,6 +128,7 @@ export const happyPathWorkResult: ResearchWorkResult = {
 export const conflictingEvidenceWorkResult: ResearchWorkResult = {
   ...happyPathWorkResult,
   runId: "00000000-0000-4000-8000-000000000002",
+  approvedSourceTypes: [...happyPathWorkResult.approvedSourceTypes, "approved_provider"],
   results: [
     {
       ...happyPathWorkResult.results[0],
@@ -150,6 +157,7 @@ export const conflictingEvidenceWorkResult: ResearchWorkResult = {
           extractionVersion: "provider-adapter-v0.1",
           verificationStatus: "needs_review",
           freshnessStatus: "unknown",
+          limitations: ["The provider classification remains fictional and unverified."],
           contradictoryEvidenceIds: ["30000000-0000-4000-8000-000000000001"],
           contentHash: "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
         },

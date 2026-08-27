@@ -6,6 +6,7 @@ import {
   accountResearchResultSchema,
   REQUIRED_HUMAN_DECISIONS,
   RESEARCH_WORKFLOW_V0_CONTRACT_VERSION,
+  RESEARCH_WORKFLOW_V0_WORKFLOW_VERSION,
   researchWorkItemSchema,
   researchWorkResultSchema,
 } from "./contracts";
@@ -217,6 +218,7 @@ function failedAccountResult(
   safeErrorCode: string,
 ): AccountResearchResult {
   return accountResearchResultSchema.parse({
+    recordVersion: 1,
     account,
     categoryVerification: null,
     evidence: [],
@@ -355,7 +357,10 @@ export async function executeResearchWorkflowV0(
   const result = researchWorkResultSchema.parse({
     contractVersion: RESEARCH_WORKFLOW_V0_CONTRACT_VERSION,
     runId: workItem.runId,
-    workflowVersion: "research-v0.1.0",
+    workflowVersion: RESEARCH_WORKFLOW_V0_WORKFLOW_VERSION,
+    customerId: workItem.customerId,
+    playbookVersionId: workItem.playbookVersionId,
+    approvedSourceTypes: workItem.approvedSourceTypes,
     results,
     executionMetrics: {
       startedAt: startedAt.toISOString(),

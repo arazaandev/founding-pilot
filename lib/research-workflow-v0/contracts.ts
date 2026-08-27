@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-export const RESEARCH_WORKFLOW_V0_CONTRACT_VERSION = "0.1.0" as const;
+export const RESEARCH_WORKFLOW_V0_CONTRACT_VERSION = "0.2.0" as const;
+export const RESEARCH_WORKFLOW_V0_WORKFLOW_VERSION = "research-v0.2.0" as const;
 
 export const REQUIRED_HUMAN_DECISIONS = [
   "source_verification",
@@ -92,6 +93,7 @@ export const evidenceItemSchema = z
     extractionVersion: identifierSchema,
     verificationStatus: z.enum(["unverified", "verified", "rejected", "needs_review"]),
     freshnessStatus: z.enum(["current", "stale", "unknown"]),
+    limitations: z.array(z.string().min(2).max(800)).max(20).default([]),
     contradictoryEvidenceIds: z.array(z.string().uuid()).max(20).default([]),
     contentHash: z.string().regex(/^[a-f0-9]{64}$/),
     rawSnapshotRef: z.string().min(1).max(500).optional(),
@@ -194,6 +196,7 @@ const humanReviewCheckpointSchema = z
 
 export const accountResearchResultSchema = z
   .object({
+    recordVersion: z.number().int().positive(),
     account: accountCandidateSchema,
     categoryVerification: categoryVerificationDraftSchema.nullable(),
     evidence: z.array(evidenceItemSchema),
@@ -346,12 +349,46 @@ export const researchWorkResultSchema = z
   .object({
     contractVersion: z.literal(RESEARCH_WORKFLOW_V0_CONTRACT_VERSION),
     runId: z.string().uuid(),
-    workflowVersion: z.literal("research-v0.1.0"),
+    workflowVersion: z.literal(RESEARCH_WORKFLOW_V0_WORKFLOW_VERSION),
+    customerId: z.string().uuid(),
+    playbookVersionId: identifierSchema,
+    approvedSourceTypes: z.array(sourceTypeSchema).min(1),
     results: z.array(accountResearchResultSchema).min(1).max(25),
     executionMetrics: executionMetricsSchema,
     humanReviewCheckpoint: humanReviewCheckpointSchema,
   })
-  .strict();
+  .strict()
+  .superRefine((result, context) => {
+    const approvedSourceTypes = new Set(result.approvedSourceTypes);
+
+    for (const [resultIndex, accountResult] of result.results.entries()) {
+      for (const [evidenceIndex, evidence] of accountResult.evidence.entries()) {
+        if (!approvedSourceTypes.has(evidence.sourceType)) {
+          context.addIssue({
+            code: "custom",
+            message: "Result evidence uses a source type outside the approved boundary",
+            path: ["results", resultIndex, "evidence", evidenceIndex, "sourceType"],
+          });
+        }
+      }
+
+      const wrongPlaybook =
+        accountResult.signalNominations.some(
+          (signal) => signal.playbookVersionId !== result.playbookVersionId,
+        ) ||
+        (accountResult.opportunityPatternDraft !== null &&
+          accountResult.opportunityPatternDraft.playbookVersionId !==
+            result.playbookVersionId);
+
+      if (wrongPlaybook) {
+        context.addIssue({
+          code: "custom",
+          message: "Result records must use the declared playbook version",
+          path: ["results", resultIndex],
+        });
+      }
+    }
+  });
 
 export type ResearchWorkItem = z.infer<typeof researchWorkItemSchema>;
 export type AccountCandidate = z.infer<typeof accountCandidateSchema>;

@@ -84,6 +84,7 @@ describe("research workflow V0 contracts", () => {
   it("accepts a failed account without fabricated evidence", () => {
     const failedResult = structuredClone(happyPathWorkResult);
     failedResult.results[0] = {
+      recordVersion: 1,
       account: happyPathWorkItem.accounts[0],
       categoryVerification: null,
       evidence: [],
@@ -94,5 +95,19 @@ describe("research workflow V0 contracts", () => {
     };
 
     expect(researchWorkResultSchema.safeParse(failedResult).success).toBe(true);
+  });
+
+  it("binds result records to explicit customer, playbook, and source versions", () => {
+    const wrongCustomer = structuredClone(happyPathWorkResult);
+    delete (wrongCustomer as Partial<typeof wrongCustomer>).customerId;
+    expect(researchWorkResultSchema.safeParse(wrongCustomer).success).toBe(false);
+
+    const wrongPlaybook = structuredClone(happyPathWorkResult);
+    wrongPlaybook.playbookVersionId = "different/playbook/v9";
+    expect(researchWorkResultSchema.safeParse(wrongPlaybook).success).toBe(false);
+
+    const unsupportedSource = structuredClone(happyPathWorkResult);
+    unsupportedSource.approvedSourceTypes = ["official_company"];
+    expect(researchWorkResultSchema.safeParse(unsupportedSource).success).toBe(false);
   });
 });

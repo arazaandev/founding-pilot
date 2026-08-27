@@ -1,7 +1,7 @@
 {
   "workflowId": "lancara.research.v0",
-  "workflowVersion": "research-v0.1.0",
-  "contractVersion": "0.1.0",
+  "workflowVersion": "research-v0.2.0",
+  "contractVersion": "0.2.0",
   "status": "development_only_runnable",
   "currentGate": "before_gate_a",
   "activationAllowed": false,
