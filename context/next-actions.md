@@ -1,6 +1,6 @@
 # Lancara Next Actions
 
-Last updated: 24 August 2026
+Last updated: 27 August 2026
 
 ## Immediate objective
 
@@ -25,6 +25,12 @@ This implementation does not change the immediate commercial priority or advance
 Stage 2 migration, repository persistence, atomic review/audit behaviour, optimistic conflicts, authentication, anonymous RLS denial, and desktop/mobile browser behaviour are now verified with synthetic Harborline data on the isolated non-production project `lancara-stage2-development`. The existing main project was not used or changed.
 
 This closes the dedicated database-verification prerequisite only. It does not authorize production promotion, replace customer discovery, or advance Gate A or Gate B.
+
+## Status note — 27 August 2026
+
+The controlled Stage 1-to-Stage 2 import bridge and supervised evidence-intake foundation are implemented and verified with fictional data on the dedicated non-production project. Exact/concurrent replay, transactional rollback, human-review preservation, source controls, candidate approval, duplicate handling, failure costs, RLS, and anonymous denial were exercised.
+
+This does not change the commercial priority or advance Gate A or Gate B. No live source adapter exists. The next requirement is to use the prepared validation-slice runbook with one qualified customer and three real briefs, not to activate scraping, monitoring, outreach, or production access.
 
 ## Priority 1 — Complete Founder Discovery Operations
 
@@ -133,8 +139,11 @@ Compare recruitment and software or IT services using pain severity, frequency, 
 - Use the prepared Stage 0 operating specification for the first calibration workflow
 - Use the development-only Stage 1 manual packet runner only for supervised fictional or founder-verified inputs
 - Treat the Stage 1 contracts, pipeline, and Workflow V0 runbook as provisional until Gate A and real-brief review
+- Use only human-approved evidence candidates when assembling a supervised Stage 1 packet
+- Use the transactional import bridge for a complete founder-verified Stage 1 result; resolve any import conflict manually
 - Use the Stage 2 workspace only as a development-only internal review surface; fixture mode is read-only and not persistence
 - Keep the verified Stage 2 project isolated from the existing main project and rerun its database checks after any persistence change; do not promote the schema to production without separate authorization and readiness work
+- Use `docs/lancara-validation-slice-runbook-2026-08-27.md` for the first one-customer, 10–15-account, three-brief slice; do not mark it complete until observed customer decisions and actual actions are recorded
 - Define development credential references only when approved providers are known; never store secrets in workflow exports
 - Do not encode unvalidated scoring or qualification logic
 

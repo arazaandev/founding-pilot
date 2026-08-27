@@ -1,6 +1,6 @@
 # Lancara Controlled Evidence Intake and Import V0
 
-Status: In progress
+Status: Complete
 Owner: Lancara founder
 Created: 27 August 2026
 Last updated: 27 August 2026
@@ -218,6 +218,16 @@ Structural validation, identity corruption, unsupported sources, bad dates, or d
 - Full Vitest, targeted ESLint, TypeScript, existing and new migration verification, relevant integration tests, existing browser regression tests, production build, `git diff --check`, credential scan, prohibited-capability scan, and client-bundle service-role scan.
 - Database execution is allowed only after re-verifying project `icchhxbuxuqzyxuwexyu`, fixture mode state, migration history/dry run, and absence of any target reference to `hgxgulanaexektbhwpnn`.
 
+Observed completion evidence on 27 August 2026:
+
+- Migrations `006` and `007` were dry-run and then applied only to `lancara-stage2-development` (`icchhxbuxuqzyxuwexyu`). A final linked dry run reported the remote database up to date, and linked schema lint reported no errors.
+- The database-enabled Vitest run passed all 97 tests across 20 files, including the Stage 2 persistence suite and both new import/intake integration suites.
+- Playwright passed 15 fixture-mode tests with the 3 database-only scenarios skipped, then passed 4 persistent-mode tests with the 3 fixture-only scenarios skipped.
+- TypeScript, changed-file ESLint, the Stage 1 workflow CLI, JSON parsing, SQL verification, `git diff --check`, credential-pattern scanning, prohibited-capability scanning, fictional-URL scanning, and the client-bundle service-role scan passed.
+- `next build --webpack` passed with compilation, type generation, and 13 static/dynamic route outputs. The default Turbopack build could not be used in the isolated worktree because its `node_modules` junction resolves outside the worktree root; this is an environment limitation, not a successful default-build result.
+- The persistent browser test changed only the fictional Harborline opportunity, which was reseeded afterward to record version `1`, zero reviews, and one seed audit event.
+- No production project, production data, customer data, live source, deployment, outreach, or automated approval was used.
+
 ## 11. Observability
 
 - Import completion and conflicts are queryable by workflow run, packet hash, customer, playbook, status, and time.
@@ -242,6 +252,10 @@ Structural validation, identity corruption, unsupported sources, bad dates, or d
 - 27 August 2026 — Verified the Stage 2 checkpoint, clean implementation worktree, current context, Stage 0/1 contracts and pipeline, Stage 2 migrations/repository/review transaction/tests, and execution-plan requirements.
 - 27 August 2026 — Confirmed the current gate is before Gate A and that technical work must not be presented as Gate B evidence.
 - 27 August 2026 — Defined the import, idempotency, conflict, intake, retention, RLS, and rollback design in this combined plan.
+- 27 August 2026 — Implemented and committed the versioned Stage 1 result plus transactional Stage 2 import bridge, including durable replay/conflict protection and migration `006`.
+- 27 August 2026 — Implemented the provider-neutral controlled-intake boundary, supervised adapter, human candidate review, Stage 1 conversion, migration `007`, and one-customer runbook without activating a live provider.
+- 27 August 2026 — Applied both migrations only to the dedicated non-production project and completed unit, integration, SQL, browser, build, lint, type, security, and fixture-data verification.
+- 27 August 2026 — Preserved the validation status: Lancara remains before Gate A and Gate B remains unmet. The result is operational preparation, not customer evidence.
 
 ## 14. Decision log
 

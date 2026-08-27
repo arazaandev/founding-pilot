@@ -1,6 +1,6 @@
 # Lancara Decisions
 
-Last updated: 24 August 2026
+Last updated: 27 August 2026
 
 This document records material decisions and the reasoning behind them.
 
@@ -156,3 +156,21 @@ Recruitment remains one possible playbook and validation vertical.
 **Implementation boundary:** Use categorical assessments, keep commercial potential separate from evidence confidence, reject low-confidence `contact_now`, store stakeholder roles rather than contacts, keep all writes server-side, and use an unmistakable read-only fictional fixture when Supabase opportunity persistence is unavailable. The schema and persisted review flow were verified on 24 August 2026 only against the dedicated non-production project `lancara-stage2-development` with synthetic data. Production migration, deployment, customer access, and real-data use remain separately prohibited and unverified.
 
 **Validation condition:** Building or technically testing the workspace does not satisfy Gate B. Gate B still requires real customers to review real opportunity briefs.
+
+## 21. Use one transactional, idempotent Stage 1 to Stage 2 import boundary
+
+**Decision:** A runtime-validated Stage 1 result may enter Stage 2 only through one server-only PostgreSQL transaction. Workflow run, packet hash, customer, playbook, canonical account, schema/workflow version, and source-record version form the durable import boundary. Exact replay is read-only; changed or ambiguous versions are routed to a pending human-resolution conflict.
+
+**Reason:** Independent client upserts could leave partial records, duplicate costs, or evidence changes beneath an existing human review. A database transaction, durable identity, advisory lock, and conflict queue preserve atomicity and reviewer authority.
+
+**Human boundary:** Import creates only unassessed, unreviewed, human-review-required opportunities. It cannot create a human review, approval, final assessment, stakeholder priority, activation, or `contact_now` recommendation.
+
+## 22. Permit controlled evidence intake without activating a live source
+
+**Decision:** The development workspace may register approved source controls, persist supervised collection runs and minimal document metadata, stage factual evidence candidates, record duplicate/stale/failure/cost state, and require immutable human candidate review before Stage 1. V0 adapters are limited to supervised manual input and deterministic fixtures.
+
+**Reason:** Founder-verified evidence needs a durable boundary before it can be imported safely, but provider selection, terms, source coverage, and customer evidence requirements remain unvalidated.
+
+**Source and retention boundary:** An enabled source requires explicit terms/access review, domain/path limits where applicable, freshness and rate-limit policies, and retention rules. Metadata-only is the default. Full copied pages, LinkedIn scraping, logged-in/session scraping, contact harvesting, personal-email enrichment, live monitoring, and outreach remain prohibited.
+
+**Validation condition:** Technical intake and import verification does not satisfy Gate A or Gate B. A live connector requires a separate source decision and explicit authorization after observed discovery or brief requirements justify it.
