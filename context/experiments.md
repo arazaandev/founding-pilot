@@ -1,6 +1,6 @@
 # Lancara Experiments
 
-Last updated: 5 August 2026
+Last updated: 24 August 2026
 
 This document records tests, assumptions, evidence, outcomes, and next decisions.
 
@@ -166,17 +166,41 @@ This document records tests, assumptions, evidence, outcomes, and next decisions
 
 ## Experiment 8 — n8n-assisted research workflow
 
-**Status:** Not started
+**Status:** Development-only supervised engine implemented; live evidence and customer tests not started
 
 **Assumption:** Repetitive evidence collection and brief preparation can be accelerated without removing human qualification.
 
 **Timing:**
 
-- Connect n8n MCP to Codex during Phase 1.5
-- Build Workflow V0 after discovery calls
-- Refine after real brief feedback
-- Productionize after payment
+- Use the supervised development runner only for fictional or founder-verified inputs before Gate A
+- Review provisional contracts after Gate A discovery and the first real calibration briefs
+- Approve any live source adapter or n8n orchestration separately
+- Productionize recurring operation only after payment and a production-readiness review
 
-**V0 scope:** Account intake, company normalization, approved-source collection, evidence extraction, deduplication, draft signal classification, research queue creation, brief drafting, and a human-review checkpoint.
+**Intended future V0 scope:** Account intake, company normalization, approved-source collection, evidence extraction, deduplication, draft signal classification, research queue creation, brief drafting, and a human-review checkpoint.
+
+**Prepared foundation, 18 August 2026:** A vertical-neutral Stage 0 operating specification, Stage 0-1 execution plan, strict provisional input/output contracts, fictional happy-path and failure-path fixtures, contract tests, and a Workflow V0 runbook were added to the repository. The package prevents automated activation and reserves final verification, qualification, stakeholder priority, recommended action, and customer-facing approval for humans.
+
+**Development execution, 18 August 2026:** A local TypeScript pipeline, manual packet adapter, process-local in-memory idempotency store, retry and safe-failure handling, evidence deduplication, estimated cost metrics, audit events, and CLI runner were implemented. One fictional account completed successfully and stopped at the required human-review checkpoint. Source enforcement is limited to approved source types; source locators are used as supplied for deduplication; exclusion keys remain supervised; and failed adapter attempts do not provide complete cost accounting. This execution validates the technical boundary only. It provides no evidence about source coverage, research accuracy, customer usefulness, willingness to pay, or production reliability.
+
+**Evidence still required before live adapters or workflow activation:** Complete Gate A discovery in one vertical, run the first manual calibration, revise the evidence and brief requirements from observed customer behaviour, and approve a focused source-adapter or n8n implementation.
 
 **Explicit exclusion:** Autonomous opportunity approval.
+
+---
+
+## Experiment 9 — Internal Opportunity Review Workspace V0
+
+**Status:** Development-only implementation and non-production persistence verification complete; customer validation pending
+
+**Assumption:** A structured internal opportunity record and human-review history can make supervised Stage 1 output easier to inspect without turning Lancara into a contact database, automated qualification engine, or customer dashboard.
+
+**Implementation, 21 August 2026:** Added authenticated opportunity queue and detail routes, version-controlled review rules, a server-only repository, additive Supabase migration, optimistic record versions, atomic review/audit design, workflow-cost display, and a read-only fictional Harborline fallback.
+
+**Technical evidence, 24 August 2026:** Migrations `001`–`005` and a fixed fictional Harborline seed were applied only to dedicated project `lancara-stage2-development`. Catalog, transaction, repository, API, authentication, anonymous RLS, atomicity, rollback, optimistic-conflict, desktop, and 390px browser checks passed. The database-enabled Vitest run passed 52 tests across nine files; database browser mode passed four scenarios, fixture opportunity mode passed four, and the remaining public/application browser run passed 11. Targeted ESLint, TypeScript, the production build, migration checks, and credential/capability scans passed.
+
+**Not tested or validated:** No production migration or deployment was performed; no real Stage 1 output was imported; no customer reviewed a brief; shared-password access was not promoted to a production authorization model; and no demand, usefulness, payment, repeatability, or delivery-economics claim is supported.
+
+**Next decision:** Keep the dedicated project isolated for regression verification, and revise the provisional record fields after real calibration briefs and customer feedback rather than treating technical persistence success as customer validation.
+
+**Explicit exclusions:** Live collection, customer access, contact data, activation, outreach, CRM/Instantly integration, n8n production workflows, and recurring-monitoring claims.
