@@ -1,6 +1,6 @@
 # Lancara Current Status
 
-Last updated: 27 August 2026
+Last updated: 28 August 2026
 
 ## Company
 
@@ -182,3 +182,7 @@ Implemented and persistence-verified on 27 August 2026 on branch `codex/lancara-
 - Migrations `006` and `007` were dry-run and applied only to `lancara-stage2-development` (`icchhxbuxuqzyxuwexyu`). Database-backed import and intake suites each passed six fictional scenarios, including rollback, replay, concurrency, review preservation, source/candidate controls, failure-cost retention, and anonymous denial.
 
 No production project, deployment, customer access, real customer data, live scraping, recurring monitoring, contact data, activation, or outreach system was used. Stage 2 persistence remains development-only. Gate A and Gate B remain unmet; technical completion does not replace qualified discovery or customer review of three real briefs.
+
+Security review on 28 August 2026 found that the original service-role collection RPC trusted TypeScript to prevent terminal candidate insertion, and the import RPC trusted TypeScript for material review-readiness rules. A focused local migration now wraps both transactional functions with PostgreSQL validation, removes service-role execution from the unchecked implementations, and gives every affected `SECURITY DEFINER` function an empty fixed `search_path`. The TypeScript collection contract also rejects `approved` or `rejected` candidates before persistence. This correction has not been applied to any database; a development-only dry run lists migration `008` as pending.
+
+PR #10 remains an open draft with successful Vercel checks and a deployment-protected Preview. Safe unauthenticated checks reached Vercel SSO and returned `401` for the review mutation API without exposing fictional records or credential markers. Preview environment metadata and its Supabase target could not be verified, so persistent Preview access remains possible but unverified. The controlled-intake branch has therefore not been pushed and no stacked pull request has been opened. No production environment, database, or customer data was changed.

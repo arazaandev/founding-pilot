@@ -116,7 +116,10 @@ begin
     where namespace.nspname = 'public'
       and function_record.proname = 'apply_opportunity_review_v0'
       and function_record.prosecdef
-      and function_record.proconfig @> array['search_path=public']::text[]
+      and exists (
+        select 1 from unnest(function_record.proconfig) as config(value)
+        where value like 'search_path=%' and value not like '%public%'
+      )
       and pg_get_functiondef(function_record.oid) like '%errcode = ''P0001''%'
   ) then
     raise exception 'Stage 2 review function security boundary is missing';

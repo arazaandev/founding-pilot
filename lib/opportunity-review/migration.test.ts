@@ -17,6 +17,10 @@ const conflictMigrationPath = join(
   "005_opportunity_review_conflict_sqlstate.sql",
 );
 const conflictSql = readFileSync(conflictMigrationPath, "utf8");
+const hardeningSql = readFileSync(
+  join(process.cwd(), "supabase", "migrations", "008_harden_controlled_evidence_boundaries_v0.sql"),
+  "utf8",
+);
 
 const requiredTables = [
   "opportunity_customers",
@@ -63,6 +67,12 @@ describe("Stage 2 migration contract", () => {
     expect(conflictSql).toContain("message = 'OPPORTUNITY_VERSION_CONFLICT'");
     expect(conflictSql).toContain("errcode = 'P0001'");
     expect(conflictSql).not.toContain("errcode = '40001'");
+  });
+
+  it("hardens the review trigger function search path", () => {
+    expect(hardeningSql).toContain(
+      "alter function public.apply_opportunity_review_v0() set search_path = ''",
+    );
   });
 
   it("does not introduce prohibited contact, campaign, mailbox, or billing tables", () => {

@@ -7,7 +7,10 @@ import { opportunityReviewInputSchema } from "../opportunity-review/contracts";
 import { SupabaseOpportunityRepository } from "../opportunity-review/supabase-repository";
 import type { ResearchResultImportRequest } from "./contracts";
 import { validResearchResultImportRequest } from "./fixtures";
-import { importResearchWorkResult } from "./importer";
+import {
+  fingerprintResearchResultImport,
+  importResearchWorkResult,
+} from "./importer";
 
 const integrationEnabled = process.env.CONTROLLED_IMPORT_INTEGRATION_TEST === "true";
 const integrationDescribe = integrationEnabled ? describe.sequential : describe.skip;
@@ -45,6 +48,17 @@ const IDS = {
     ],
     signal: "41000000-0000-4000-8000-000000000003",
     pattern: "51000000-0000-4000-8000-000000000003",
+  },
+  boundary: {
+    customer: "11000000-0000-4000-8000-000000000004",
+    account: "21000000-0000-4000-8000-000000000004",
+    run: "01000000-0000-4000-8000-000000000004",
+    evidence: [
+      "31000000-0000-4000-8000-000000000031",
+      "31000000-0000-4000-8000-000000000032",
+    ],
+    signal: "41000000-0000-4000-8000-000000000004",
+    pattern: "51000000-0000-4000-8000-000000000004",
   },
 } as const;
 
@@ -277,6 +291,25 @@ integrationDescribe("controlled import persistence", () => {
     for (const result of [customer, account, run, evidence, opportunity, imports]) {
       expect(result.data).toEqual([]);
     }
+  });
+
+  it("rejects unverified evidence when the RPC is called directly", async () => {
+    const request = requestFor(IDS.boundary, "database-boundary");
+    request.result.results[0].evidence[0].verificationStatus = "unverified";
+    delete request.result.results[0].evidence[0].reviewerId;
+    delete request.result.results[0].evidence[0].reviewedAt;
+
+    const response = await admin.rpc("import_research_work_result_v0", {
+      p_import: request,
+      p_packet_hash: fingerprintResearchResultImport(request),
+    });
+    expect(response.error?.message).toContain("IMPORT_VERIFIED_EVIDENCE_REQUIRED");
+
+    const imports = await admin
+      .from("opportunity_import_runs")
+      .select("id")
+      .eq("source_run_id", IDS.boundary.run);
+    expect(imports.data).toEqual([]);
   });
 
   it("denies anonymous reads, writes, and import RPC execution", async () => {

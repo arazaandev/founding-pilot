@@ -1,9 +1,9 @@
 # Lancara Controlled Evidence Intake and Import V0
 
-Status: Complete
+Status: Complete; focused security hardening prepared locally and not applied
 Owner: Lancara founder
 Created: 27 August 2026
-Last updated: 27 August 2026
+Last updated: 28 August 2026
 
 ## 1. Objective
 
@@ -228,6 +228,19 @@ Observed completion evidence on 27 August 2026:
 - The persistent browser test changed only the fictional Harborline opportunity, which was reseeded afterward to record version `1`, zero reviews, and one seed audit event.
 - No production project, production data, customer data, live source, deployment, outreach, or automated approval was used.
 
+Security review and handoff evidence on 28 August 2026:
+
+- A focused review found a high-integrity database-boundary defect: a direct service-role call to the collection RPC could submit a candidate already marked `approved` or `rejected`, bypassing the immutable candidate-review path. The import RPC also relied on TypeScript, rather than PostgreSQL, for several human-review and review-readiness invariants.
+- Migration `008_harden_controlled_evidence_boundaries_v0.sql` was prepared locally. It places validated wrappers under the public RPC names, revokes service-role execution from the renamed unchecked implementations, repeats the material intake/import policies in PostgreSQL, and sets an empty fixed `search_path` on every `SECURITY DEFINER` function introduced by migrations `004`-`007`.
+- TypeScript collection persistence now rejects terminal candidate state before making the RPC. Focused unit and database regression cases cover terminal candidate insertion and unverified-evidence import attempts.
+- Migration `008` was not applied. A dry run against only `lancara-stage2-development` (`icchhxbuxuqzyxuwexyu`) listed it as the sole pending migration. The currently applied `001`-`007` schema linted with no errors.
+- The complete Vitest run passed 84 tests and skipped 20 database-enabled tests across three files. The corrected database regressions and updated catalog SQL were not executed because migration `008` remains unapplied; the available ignored credential file also does not contain the anonymous key required by those suites.
+- The relevant fixture opportunity browser suite passed four tests and skipped three persistent-database cases. A broader 18-test fixture run passed 14, skipped three persistent cases, and timed out in one unrelated application-flow scenario. The milestone-specific opportunity suite passed cleanly on rerun.
+- Targeted ESLint, TypeScript, the Stage 1 workflow CLI and JSON parse, the Webpack production build, `git diff --check`, credential/prohibited-capability/fictional-URL scans, forbidden-project review, and the client-bundle service-role scan passed.
+- PR #10 remains open, draft, cleanly mergeable, and checked successfully by Vercel. Its preview exists behind Vercel deployment protection. Unauthenticated root and admin requests redirect to Vercel SSO, and the review API returned `401`; inspected public HTML exposed neither Harborline fixture content nor service-role markers.
+- Preview environment metadata could not be inspected through the available authenticated tooling. Whether Preview receives `ADMIN_PASSWORD` or `SUPABASE_SERVICE_ROLE_KEY`, which Supabase ref it targets, and whether `STAGE2_FORCE_FIXTURE_MODE` is set remain unknown. Persistent Preview access is therefore possible but unverified from the server-mode selection code.
+- The implementation branch was not pushed and no stacked pull request was opened. That hold remains until an authorized read-only Vercel metadata inspection proves that Preview cannot expose persistent development or production records.
+
 ## 11. Observability
 
 - Import completion and conflicts are queryable by workflow run, packet hash, customer, playbook, status, and time.
@@ -256,6 +269,9 @@ Observed completion evidence on 27 August 2026:
 - 27 August 2026 — Implemented the provider-neutral controlled-intake boundary, supervised adapter, human candidate review, Stage 1 conversion, migration `007`, and one-customer runbook without activating a live provider.
 - 27 August 2026 — Applied both migrations only to the dedicated non-production project and completed unit, integration, SQL, browser, build, lint, type, security, and fixture-data verification.
 - 27 August 2026 — Preserved the validation status: Lancara remains before Gate A and Gate B remains unmet. The result is operational preparation, not customer evidence.
+- 28 August 2026 — Reviewed PR #10, its Vercel checks, and the unauthenticated preview boundary without authenticating to the application or changing Vercel settings.
+- 28 August 2026 — Prepared focused database-boundary hardening and regression coverage after finding that direct service-role RPC calls could bypass TypeScript-only policy checks. Migration `008` remains unapplied pending separate authorization.
+- 28 August 2026 — Withheld the branch push and stacked draft PR because Preview environment metadata and its Supabase target could not be verified safely through the available authenticated tooling.
 
 ## 14. Decision log
 
@@ -287,6 +303,7 @@ Observed completion evidence on 27 August 2026:
 - Only approved candidates can produce a supervised Stage 1 packet.
 - RLS, server-only secrets, anonymous denial, tests, build, scans, and documentation are verified and reported accurately.
 - Two focused local commits exist, and the new implementation branch is not pushed.
+- The focused hardening is committed separately, migration `008` is not applied, and its database-backed regression/catalog checks remain required after an explicitly authorized development-only migration.
 
 ## 16. Follow-up work
 

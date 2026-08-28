@@ -7,6 +7,10 @@ const sql = readFileSync(
   join(process.cwd(), "supabase", "migrations", "007_controlled_evidence_intake_v0.sql"),
   "utf8",
 );
+const hardeningSql = readFileSync(
+  join(process.cwd(), "supabase", "migrations", "008_harden_controlled_evidence_boundaries_v0.sql"),
+  "utf8",
+);
 
 const tables = [
   "evidence_source_registry",
@@ -49,5 +53,15 @@ describe("controlled evidence intake migration", () => {
     expect(sql).toContain("function public.record_evidence_collection_v0");
     expect(sql).toContain("pg_advisory_xact_lock");
     expect(sql).toContain("grant execute on function public.record_evidence_collection_v0(jsonb, text) to service_role");
+  });
+
+  it("prevents terminal candidate insertion and repeats source policy in PostgreSQL", () => {
+    expect(hardeningSql).toContain("EVIDENCE_CANDIDATE_INITIAL_STATE_INVALID");
+    expect(hardeningSql).toContain("EVIDENCE_SOURCE_DOMAIN_NOT_ALLOWED");
+    expect(hardeningSql).toContain("EVIDENCE_SOURCE_PATH_NOT_ALLOWED");
+    expect(hardeningSql).toContain("EVIDENCE_CANDIDATE_DOCUMENT_MISMATCH");
+    expect(hardeningSql).toContain(
+      "revoke all on function public.record_evidence_collection_v0_unchecked(jsonb, text)",
+    );
   });
 });

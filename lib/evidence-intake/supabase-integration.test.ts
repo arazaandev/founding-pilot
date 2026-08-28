@@ -9,7 +9,10 @@ import {
   fictionalCollectionResponse,
 } from "./fixtures";
 import { SupervisedManualEvidenceAdapter } from "./manual-adapter";
-import { persistControlledEvidenceCollection } from "./persistence";
+import {
+  fingerprintControlledCollection,
+  persistControlledEvidenceCollection,
+} from "./persistence";
 import {
   EvidenceCollectionAdapterError,
   executeControlledEvidenceCollection,
@@ -25,16 +28,19 @@ const IDS = {
     "82000000-0000-4000-8000-000000000002",
     "82000000-0000-4000-8000-000000000003",
     "82000000-0000-4000-8000-000000000004",
+    "82000000-0000-4000-8000-000000000005",
   ],
   documents: [
     fictionalCollectionResponse.documents[0].documentId,
     "83000000-0000-4000-8000-000000000002",
     "83000000-0000-4000-8000-000000000004",
+    "83000000-0000-4000-8000-000000000005",
   ],
   candidates: [
     fictionalCollectionResponse.documents[0].candidateId,
     "84000000-0000-4000-8000-000000000002",
     "84000000-0000-4000-8000-000000000004",
+    "84000000-0000-4000-8000-000000000005",
   ],
 } as const;
 
@@ -280,6 +286,46 @@ integrationDescribe("controlled evidence intake persistence", () => {
       candidate_count: 0,
     });
     expect(JSON.stringify(run.data)).not.toContain("credential");
+  });
+
+  it("rejects a terminal candidate decision when the RPC is called directly", async () => {
+    const boundaryRequest = {
+      ...fictionalCollectionRequest,
+      runId: IDS.runs[4],
+    };
+    const boundaryResponse = structuredClone(fictionalCollectionResponse);
+    boundaryResponse.documents[0].documentId = IDS.documents[3];
+    boundaryResponse.documents[0].candidateId = IDS.candidates[3];
+    boundaryResponse.documents[0].canonicalLocator =
+      "https://fixture-source.example/allowed/database-boundary";
+    boundaryResponse.documents[0].sourceUrl =
+      "https://fixture-source.example/allowed/database-boundary";
+    boundaryResponse.documents[0].contentHash = "f".repeat(64);
+    const result = await executeControlledEvidenceCollection(
+      boundaryRequest,
+      fictionalApprovedSource,
+      new SupervisedManualEvidenceAdapter(boundaryResponse),
+      clock,
+    );
+    result.candidates[0] = {
+      ...result.candidates[0],
+      status: "approved",
+      statusReason: "This direct terminal decision must be rejected.",
+      reviewerId: "bypassed-reviewer",
+      reviewedAt: "2026-08-27T03:08:00.000Z",
+    };
+
+    const response = await admin.rpc("record_evidence_collection_v0", {
+      p_collection: result,
+      p_payload_hash: fingerprintControlledCollection(result),
+    });
+    expect(response.error?.message).toContain("EVIDENCE_CANDIDATE_INITIAL_STATE_INVALID");
+
+    const candidates = await admin
+      .from("evidence_candidates")
+      .select("id")
+      .eq("id", IDS.candidates[3]);
+    expect(candidates.data).toEqual([]);
   });
 
   it("denies anonymous reads, writes, and collection RPC execution", async () => {

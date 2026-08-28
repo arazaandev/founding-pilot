@@ -39,12 +39,22 @@ export class EvidenceCollectionPersistenceError extends Error {
 }
 
 function safeCode(error: { message?: string } | null) {
-  if (error?.message?.includes("EVIDENCE_COLLECTION_RUN_CONFLICT")) {
-    return "EVIDENCE_COLLECTION_RUN_CONFLICT";
-  }
-  if (error?.message?.includes("EVIDENCE_SOURCE_NOT_APPROVED")) {
-    return "EVIDENCE_SOURCE_NOT_APPROVED";
-  }
+  const safeCodes = [
+    "EVIDENCE_COLLECTION_RUN_CONFLICT",
+    "EVIDENCE_COLLECTION_DATABASE_POLICY_INVALID",
+    "EVIDENCE_SOURCE_NOT_APPROVED",
+    "EVIDENCE_COLLECTION_FAILURE_INVALID",
+    "EVIDENCE_COLLECTION_STATUS_INVALID",
+    "EVIDENCE_SOURCE_TYPE_MISMATCH",
+    "EVIDENCE_SOURCE_DOMAIN_NOT_ALLOWED",
+    "EVIDENCE_SOURCE_PATH_NOT_ALLOWED",
+    "EVIDENCE_RETENTION_NOT_ALLOWED",
+    "EVIDENCE_EXCERPT_NOT_ALLOWED",
+    "EVIDENCE_CANDIDATE_INITIAL_STATE_INVALID",
+    "EVIDENCE_CANDIDATE_DOCUMENT_MISMATCH",
+  ] as const;
+  const matched = safeCodes.find((code) => error?.message?.includes(code));
+  if (matched) return matched;
   return "EVIDENCE_COLLECTION_PERSISTENCE_FAILED";
 }
 

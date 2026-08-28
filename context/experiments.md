@@ -222,3 +222,7 @@ This document records tests, assumptions, evidence, outcomes, and next decisions
 **Next test:** Use `docs/lancara-validation-slice-runbook-2026-08-27.md` with one qualified customer, one narrow playbook, 10–15 accounts, and three real founder-reviewed briefs. Record customer decisions, actual actions, time, and variable cost.
 
 **Gate status:** Before Gate A; Gate B not reached.
+
+**Security review, 28 August 2026:** A direct service-role collection call could create a terminal candidate without the immutable review trigger, and the import RPC did not independently reassert all review-readiness rules. A focused local migration and regression tests now move those checks into validated PostgreSQL wrappers and restrict the unchecked functions. The migration is not applied; corrected database and catalog tests remain pending separate development-database authorization.
+
+**Preview hold:** PR #10's Vercel preview is deployment-protected, and unauthenticated checks exposed no internal record or credential marker. The available tooling could not verify Preview environment variables or its Supabase target. Because persistent access remains possible but unverified, the intake/import branch was not pushed and no stacked draft PR was opened.

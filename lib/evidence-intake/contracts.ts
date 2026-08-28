@@ -233,6 +233,17 @@ export const controlledCollectionResultSchema = z
   })
   .strict()
   .superRefine((result, context) => {
+    for (const [candidateIndex, candidate] of result.candidates.entries()) {
+      if (candidate.status === "approved" || candidate.status === "rejected") {
+        context.addIssue({
+          code: "custom",
+          message:
+            "Collection persistence cannot create a terminal candidate decision; use the immutable human-review boundary",
+          path: ["candidates", candidateIndex, "status"],
+        });
+      }
+    }
+
     if (
       result.run.status === "failed" &&
       (result.documents.length > 0 ||

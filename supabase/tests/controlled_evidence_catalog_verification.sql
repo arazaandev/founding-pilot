@@ -88,7 +88,10 @@ begin
     where namespace.nspname = 'public'
       and function_record.proname = 'import_research_work_result_v0'
       and function_record.prosecdef
-      and function_record.proconfig @> array['search_path=public']::text[]
+      and exists (
+        select 1 from unnest(function_record.proconfig) as config(value)
+        where value like 'search_path=%' and value not like '%public%'
+      )
   ) or not exists (
     select 1
     from pg_proc function_record
@@ -96,7 +99,10 @@ begin
     where namespace.nspname = 'public'
       and function_record.proname = 'record_evidence_collection_v0'
       and function_record.prosecdef
-      and function_record.proconfig @> array['search_path=public']::text[]
+      and exists (
+        select 1 from unnest(function_record.proconfig) as config(value)
+        where value like 'search_path=%' and value not like '%public%'
+      )
   ) or not exists (
     select 1
     from pg_proc function_record
@@ -104,7 +110,10 @@ begin
     where namespace.nspname = 'public'
       and function_record.proname = 'apply_evidence_candidate_review_v0'
       and function_record.prosecdef
-      and function_record.proconfig @> array['search_path=public']::text[]
+      and exists (
+        select 1 from unnest(function_record.proconfig) as config(value)
+        where value like 'search_path=%' and value not like '%public%'
+      )
   ) then
     raise exception 'Controlled evidence function security boundary is incomplete';
   end if;
@@ -127,6 +136,14 @@ begin
     'service_role', 'public.record_evidence_collection_v0(jsonb,text)', 'execute'
   ) then
     raise exception 'Service role is missing a controlled evidence RPC grant';
+  end if;
+
+  if has_function_privilege(
+    'service_role', 'public.import_research_work_result_v0_unchecked(jsonb,text)', 'execute'
+  ) or has_function_privilege(
+    'service_role', 'public.record_evidence_collection_v0_unchecked(jsonb,text)', 'execute'
+  ) then
+    raise exception 'Service role can bypass a controlled evidence validator';
   end if;
 
   if exists (

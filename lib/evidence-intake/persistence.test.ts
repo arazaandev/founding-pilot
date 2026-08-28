@@ -61,4 +61,29 @@ describe("server-only evidence collection persistence", () => {
       persistControlledEvidenceCollection(database as never, result),
     ).rejects.toMatchObject({ safeCode: "EVIDENCE_COLLECTION_PERSISTENCE_FAILED" });
   });
+
+  it.each(["approved", "rejected"] as const)(
+    "refuses to persist a candidate already marked %s without calling the RPC",
+    async (status) => {
+      const result = await executeControlledEvidenceCollection(
+        fictionalCollectionRequest,
+        fictionalApprovedSource,
+        new SupervisedManualEvidenceAdapter(fictionalCollectionResponse),
+        () => new Date("2026-08-27T03:07:00.000Z"),
+      );
+      result.candidates[0] = {
+        ...result.candidates[0],
+        status,
+        statusReason: "A terminal decision must be written through human review.",
+        reviewerId: "bypassed-reviewer",
+        reviewedAt: "2026-08-27T03:08:00.000Z",
+      };
+      const database = { rpc: vi.fn() };
+
+      await expect(
+        persistControlledEvidenceCollection(database as never, result),
+      ).rejects.toThrow(/immutable human-review boundary/);
+      expect(database.rpc).not.toHaveBeenCalled();
+    },
+  );
 });

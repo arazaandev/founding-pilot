@@ -7,6 +7,10 @@ const sql = readFileSync(
   join(process.cwd(), "supabase", "migrations", "006_controlled_stage1_import_v0.sql"),
   "utf8",
 );
+const hardeningSql = readFileSync(
+  join(process.cwd(), "supabase", "migrations", "008_harden_controlled_evidence_boundaries_v0.sql"),
+  "utf8",
+);
 
 describe("controlled Stage 1 import migration", () => {
   it("defines a genuine server-only transaction RPC and durable idempotency", () => {
@@ -39,5 +43,16 @@ describe("controlled Stage 1 import migration", () => {
       expect(sql).toContain(`alter table public.${table} enable row level security`);
     }
     expect(sql).not.toMatch(/create\s+policy/i);
+  });
+
+  it("revalidates import readiness inside the database and hides the unchecked RPC", () => {
+    expect(hardeningSql).toContain("IMPORT_HUMAN_REVIEW_BOUNDARY_INVALID");
+    expect(hardeningSql).toContain("IMPORT_REVIEW_READY_RESULT_REQUIRED");
+    expect(hardeningSql).toContain("IMPORT_VERIFIED_EVIDENCE_REQUIRED");
+    expect(hardeningSql).toContain("IMPORT_DRAFT_SIGNAL_REQUIRED");
+    expect(hardeningSql).toContain(
+      "revoke all on function public.import_research_work_result_v0_unchecked(jsonb, text)",
+    );
+    expect(hardeningSql).toContain("set search_path = ''");
   });
 });

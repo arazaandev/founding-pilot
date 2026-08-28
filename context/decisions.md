@@ -174,3 +174,11 @@ Recruitment remains one possible playbook and validation vertical.
 **Source and retention boundary:** An enabled source requires explicit terms/access review, domain/path limits where applicable, freshness and rate-limit policies, and retention rules. Metadata-only is the default. Full copied pages, LinkedIn scraping, logged-in/session scraping, contact harvesting, personal-email enrichment, live monitoring, and outreach remain prohibited.
 
 **Validation condition:** Technical intake and import verification does not satisfy Gate A or Gate B. A live connector requires a separate source decision and explicit authorization after observed discovery or brief requirements justify it.
+
+## 23. Reassert controlled-intake and import policy inside PostgreSQL
+
+**Decision:** A service-role-only RPC is not, by itself, a sufficient policy boundary. The public collection and import RPCs must validate the material source, candidate-state, evidence-verification, review-readiness, playbook, and no-activation invariants inside PostgreSQL. Their transactional implementations may remain as internal functions only when direct execution is revoked from application roles and each `SECURITY DEFINER` function has a fixed safe `search_path`.
+
+**Reason:** Server code can regress or a service-role caller can bypass the TypeScript contracts. Database revalidation protects the immutable human-review boundary at the last writable layer without changing transaction or idempotency semantics.
+
+**Operational condition:** Migration `008` is prepared locally but must not be applied without separate authorization for the named development project. Its database regression and catalog checks must pass before the branch is eligible to push. This decision does not authorize production migration, Preview persistence, or a live source.
