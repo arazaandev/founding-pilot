@@ -1,6 +1,6 @@
 # Lancara Current Status
 
-Last updated: 24 August 2026
+Last updated: 28 August 2026
 
 ## Company
 
@@ -167,3 +167,22 @@ Implemented locally on 21 August and persistence-verified on 24 August 2026 on b
 - Against the dedicated project, catalog verification observed 11 tables, 25 indexes, 17 foreign keys, asserted constraints and trigger/function properties, RLS on all 11 tables, and zero policies. The complete database-enabled Vitest suite passed 52 tests across nine files. Database browser verification passed four scenarios, fixture opportunity verification passed four, and the remaining public/application browser verification passed 11; mode-inapplicable cases were explicitly skipped. Targeted ESLint, TypeScript, the production build, migration checks, credential/prohibited-capability scans, and desktop/390px responsive checks passed.
 
 Migrations `001`–`005` were applied only to `lancara-stage2-development` (`icchhxbuxuqzyxuwexyu`), and the linked dry run ended up to date. The fixed synthetic `harborline.example` record finished at version 3 with two immutable reviews and three audit events. No production data was used. Technical verification does not reach Gate B; real customers still need to review real opportunity briefs.
+
+## Controlled evidence intake and import V0 — development verification
+
+Implemented and persistence-verified on 27 August 2026 on branch `codex/lancara-controlled-evidence-import-v0`:
+
+- The Stage 1 result contract now carries explicit customer, playbook, approved-source, and source-record identity for import version `0.2.0` / workflow `research-v0.2.0`.
+- A server-only PostgreSQL RPC imports the complete validated customer, playbook, account, workflow cost, verified evidence, draft signal, opportunity, link, and audit graph atomically.
+- Durable workflow-run and packet-hash identity prevents duplicate opportunities, costs, and completion audit records on exact or concurrent replay.
+- Changed packets and existing account/playbook opportunities create a pending conflict instead of overwriting an existing opportunity or human review.
+- New imports remain unassessed, unreviewed, human-review-required, and incapable of automatic approval or `contact_now`.
+- The controlled intake foundation stores approved-source controls, collection runs, document metadata, evidence candidates, duplicate relationships, safe failures, research time, variable cost, immutable candidate reviews, and audit events.
+- Only supervised-manual and deterministic-fixture adapters exist. No live source adapter is connected.
+- Migrations `006` and `007` were dry-run and applied only to `lancara-stage2-development` (`icchhxbuxuqzyxuwexyu`). Database-backed import and intake suites each passed six fictional scenarios, including rollback, replay, concurrency, review preservation, source/candidate controls, failure-cost retention, and anonymous denial.
+
+No production project, deployment, customer access, real customer data, live scraping, recurring monitoring, contact data, activation, or outreach system was used. Stage 2 persistence remains development-only. Gate A and Gate B remain unmet; technical completion does not replace qualified discovery or customer review of three real briefs.
+
+Security review on 28 August 2026 found that the original service-role collection RPC trusted TypeScript to prevent terminal candidate insertion, and the import RPC trusted TypeScript for material review-readiness rules. A focused local migration now wraps both transactional functions with PostgreSQL validation, removes service-role execution from the unchecked implementations, and gives every affected `SECURITY DEFINER` function an empty fixed `search_path`. The TypeScript collection contract also rejects `approved` or `rejected` candidates before persistence. This correction has not been applied to any database; a development-only dry run lists migration `008` as pending.
+
+PR #10 remains an open draft with successful Vercel checks and a deployment-protected Preview. Safe unauthenticated checks reached Vercel SSO and returned `401` for the review mutation API without exposing fictional records or credential markers. Preview environment metadata and its Supabase target could not be verified, so persistent Preview access remains possible but unverified. The controlled-intake branch has therefore not been pushed and no stacked pull request has been opened. No production environment, database, or customer data was changed.

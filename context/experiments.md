@@ -1,6 +1,6 @@
 # Lancara Experiments
 
-Last updated: 24 August 2026
+Last updated: 27 August 2026
 
 This document records tests, assumptions, evidence, outcomes, and next decisions.
 
@@ -204,3 +204,25 @@ This document records tests, assumptions, evidence, outcomes, and next decisions
 **Next decision:** Keep the dedicated project isolated for regression verification, and revise the provisional record fields after real calibration briefs and customer feedback rather than treating technical persistence success as customer validation.
 
 **Explicit exclusions:** Live collection, customer access, contact data, activation, outreach, CRM/Instantly integration, n8n production workflows, and recurring-monitoring claims.
+
+---
+
+## Experiment 10 — Controlled Evidence Intake and Import V0
+
+**Status:** Development-only implementation and non-production persistence verification complete; validation slice not started
+
+**Assumption:** Founder-verified evidence can move through a strict Stage 1 validation and transactional Stage 2 import without creating duplicate records, weakening human review, or requiring a live collection provider.
+
+**Implementation, 27 August 2026:** Versioned the Stage 1 import identity, added one atomic import RPC, durable packet-hash idempotency, canonical account/evidence handling, import completion audit, human-resolution conflicts, approved-source registry, supervised collection and failure/cost records, minimal raw-document metadata, evidence-candidate states, duplicate links, immutable candidate reviews, and an approved-candidate-to-Stage-1 transformation. Only supervised-manual and deterministic-fixture adapters exist.
+
+**Technical evidence:** Migrations `006` and `007` were dry-run and applied only to `lancara-stage2-development`. Six database-backed import scenarios passed, covering complete graph/cost/audit persistence, exact replay, changed packets, byte-for-byte human-review preservation, concurrent duplicate import, late-failure rollback, and anonymous denial. Six database-backed intake scenarios passed, covering supervised collection, replay, cross-run duplicate relationship, atomic approval/history, stale-approval rejection, safe failed-run time/cost, and anonymous denial. Automated fixtures use only `.example` domains and fictional identities.
+
+**What this does not establish:** No customer supplied inputs, no live source was called, no real evidence was collected, no real Stage 1 result was imported, no brief was reviewed by a customer, and no demand, usefulness, action, payment, repeatability, source coverage, or delivery-economics result is supported.
+
+**Next test:** Use `docs/lancara-validation-slice-runbook-2026-08-27.md` with one qualified customer, one narrow playbook, 10–15 accounts, and three real founder-reviewed briefs. Record customer decisions, actual actions, time, and variable cost.
+
+**Gate status:** Before Gate A; Gate B not reached.
+
+**Security review, 28 August 2026:** A direct service-role collection call could create a terminal candidate without the immutable review trigger, and the import RPC did not independently reassert all review-readiness rules. A focused local migration and regression tests now move those checks into validated PostgreSQL wrappers and restrict the unchecked functions. The migration is not applied; corrected database and catalog tests remain pending separate development-database authorization.
+
+**Preview hold:** PR #10's Vercel preview is deployment-protected, and unauthenticated checks exposed no internal record or credential marker. The available tooling could not verify Preview environment variables or its Supabase target. Because persistent access remains possible but unverified, the intake/import branch was not pushed and no stacked draft PR was opened.

@@ -62,6 +62,7 @@ insert into public.opportunity_playbook_versions (
 
 insert into public.opportunity_accounts (
   id,
+  source_account_id,
   customer_id,
   canonical_name,
   canonical_domain,
@@ -70,6 +71,7 @@ insert into public.opportunity_accounts (
   category_verification_status,
   category_verification_rationale
 ) values (
+  '20000000-0000-4000-8000-000000000001',
   '20000000-0000-4000-8000-000000000001',
   '10000000-0000-4000-8000-000000000001',
   'Harborline Manufacturing',

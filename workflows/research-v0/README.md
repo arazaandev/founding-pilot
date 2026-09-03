@@ -1,8 +1,8 @@
 # Lancara Internal Research Workflow V0
 
 Status: Development-only runnable; supervised manual packet only
-Workflow version: `research-v0.1.0`
-Contract version: `0.1.0`
+Workflow version: `research-v0.2.0`
+Contract version: `0.2.0`
 Current gate: Before Gate A
 
 ## Purpose
@@ -86,6 +86,7 @@ Development and production credentials must be separate. Production credentials,
 ## Idempotency and duplicate handling
 
 - `runId` identifies the request; repeated delivery of the same completed request must not create a second result.
+- The result repeats the explicit customer, playbook, approved-source, and per-account source-record identity needed by the Stage 2 import boundary.
 - `accountId` and normalized `canonicalDomain` identify the account within a customer universe.
 - Evidence deduplication uses the customer and account execution boundary, the source URL or identifier as supplied, the observed or published date, and `contentHash`.
 - A future source-refresh implementation should create a new evidence version only when the content hash or relevant structured value changes.

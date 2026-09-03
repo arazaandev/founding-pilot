@@ -1,6 +1,6 @@
 # Lancara Next Actions
 
-Last updated: 24 August 2026
+Last updated: 28 August 2026
 
 ## Immediate objective
 
@@ -25,6 +25,18 @@ This implementation does not change the immediate commercial priority or advance
 Stage 2 migration, repository persistence, atomic review/audit behaviour, optimistic conflicts, authentication, anonymous RLS denial, and desktop/mobile browser behaviour are now verified with synthetic Harborline data on the isolated non-production project `lancara-stage2-development`. The existing main project was not used or changed.
 
 This closes the dedicated database-verification prerequisite only. It does not authorize production promotion, replace customer discovery, or advance Gate A or Gate B.
+
+## Status note — 27 August 2026
+
+The controlled Stage 1-to-Stage 2 import bridge and supervised evidence-intake foundation are implemented and verified with fictional data on the dedicated non-production project. Exact/concurrent replay, transactional rollback, human-review preservation, source controls, candidate approval, duplicate handling, failure costs, RLS, and anonymous denial were exercised.
+
+This does not change the commercial priority or advance Gate A or Gate B. No live source adapter exists. The next requirement is to use the prepared validation-slice runbook with one qualified customer and three real briefs, not to activate scraping, monitoring, outreach, or production access.
+
+## Status note — 28 August 2026
+
+A focused security review prepared migration `008` to enforce controlled-intake and import policy again inside PostgreSQL and to harden every affected `SECURITY DEFINER` search path. It remains unapplied. The implementation branch must remain local until an authorized Preview metadata review identifies its Supabase target and confirms whether persistent-mode variables are present. After separate authorization to apply `008` only to `icchhxbuxuqzyxuwexyu`, run the corrected database regression and catalog suites before considering a push.
+
+This hold does not create another product milestone. The immediate founder action remains three qualified discovery conversations in one vertical, followed by Gate A synthesis and selection of one qualified calibration customer.
 
 ## Priority 1 — Complete Founder Discovery Operations
 
@@ -133,8 +145,13 @@ Compare recruitment and software or IT services using pain severity, frequency, 
 - Use the prepared Stage 0 operating specification for the first calibration workflow
 - Use the development-only Stage 1 manual packet runner only for supervised fictional or founder-verified inputs
 - Treat the Stage 1 contracts, pipeline, and Workflow V0 runbook as provisional until Gate A and real-brief review
+- Use only human-approved evidence candidates when assembling a supervised Stage 1 packet
+- Use the transactional import bridge for a complete founder-verified Stage 1 result; resolve any import conflict manually
 - Use the Stage 2 workspace only as a development-only internal review surface; fixture mode is read-only and not persistence
 - Keep the verified Stage 2 project isolated from the existing main project and rerun its database checks after any persistence change; do not promote the schema to production without separate authorization and readiness work
+- Keep migration `008` unapplied until the founder separately authorizes a development-only database mutation, then run the corrected database and catalog checks before pushing the implementation branch
+- Verify Vercel Preview environment metadata and its exact Supabase target through authorized read-only access before opening the stacked pull request; do not infer safety from a successful deployment check
+- Use `docs/lancara-validation-slice-runbook-2026-08-27.md` for the first one-customer, 10–15-account, three-brief slice; do not mark it complete until observed customer decisions and actual actions are recorded
 - Define development credential references only when approved providers are known; never store secrets in workflow exports
 - Do not encode unvalidated scoring or qualification logic
 
